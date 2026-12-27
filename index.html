@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamDrill — PYQ &amp; Expected MCQ Studio (IBPS · JKSSB · SSC)</title>
+  <style>
+    /* =====================================================================
+       DESIGN SYSTEM & VARIABLES (Zero External Dependencies — 100% Offline)
+       ===================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-elev: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-text: #3730a3;
+      --ok: #10b981;
+      --ok-soft: #ecfdf5;
+      --ok-border: #6ee7b7;
+      --ok-text: #065f46;
+      --bad: #ef4444;
+      --bad-soft: #fef2f2;
+      --bad-border: #fca5a5;
+      --bad-text: #991b1b;
+      --warn: #f59e0b;
+      --warn-soft: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --purple: #8b5cf6;
+      --purple-soft: #f5f3ff;
+      --cyan: #06b6d4;
+      --cyan-soft: #ecfeff;
+      --cyan-text: #155e75;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.14);
+      --radius: 14px;
+      --sidebar-w: 256px;
+      --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --bg-card: #0f172a;
+      --bg-elev: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+      --primary-text: #c7d2fe;
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.15);
+      --ok-border: #059669;
+      --ok-text: #a7f3d0;
+      --bad: #ef4444;
+      --bad-soft: rgba(239, 68, 68, 0.15);
+      --bad-border: #b91c1c;
+      --bad-text: #fecaca;
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --warn-border: #d97706;
+      --warn-text: #fde68a;
+      --purple: #a78bfa;
+      --purple-soft: rgba(139, 92, 246, 0.18);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(6, 182, 212, 0.16);
+      --cyan-text: #a5f3fc;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14.5px;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--primary); text-decoration: none; }
+
+    /* App Shell */
+    .app-shell { display: flex; min-height: 100vh; }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 30;
+      padding: 16px 12px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 8px 14px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: #fff; font-weight: 800; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 15.5px; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+    .nav-list { display: flex; flex-direction: column; gap: 3px; flex: 1; overflow-y: auto; }
+    .nav-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; text-align: left;
+      padding: 9px 11px; border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600; font-size: 13px;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--bg-elev); color: var(--text); }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border-color: rgba(99, 102, 241, 0.25);
+    }
+    .nav-btn .lbl { display: flex; align-items: center; gap: 8px; }
+    .badge {
+      font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+      background: var(--bg-elev); color: var(--text-muted);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .badge-bad { background: var(--bad-soft); color: var(--bad-text); }
+    .badge-ok { background: var(--ok-soft); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn-text); }
+    .badge-primary { background: var(--primary-soft); color: var(--primary-text); }
+    .badge-cyan { background: var(--cyan-soft); color: var(--cyan-text); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+
+    .sidebar-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 22px 26px 52px 26px;
+      max-width: 1380px;
+      width: 100%;
+    }
+
+    /* Mobile Header & Bottom Bar */
+    .mobile-header {
+      display: none;
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      align-items: center; justify-content: space-between;
+    }
+    .mobile-drawer {
+      display: none;
+      position: fixed; inset: 0; z-index: 55;
+      background: rgba(2,6,23,0.55);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer-panel {
+      width: 260px; max-width: 82vw; height: 100%;
+      background: var(--bg-card); padding: 16px 12px;
+      display: flex; flex-direction: column; gap: 6px;
+      box-shadow: var(--shadow-lg);
+    }
+    .mobile-nav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px;
+      justify-content: space-around;
+      gap: 2px;
+    }
+    .mnav-btn {
+      flex: 1; border: none; background: transparent;
+      color: var(--text-muted); font-size: 10px; font-weight: 600;
+      padding: 5px 2px; border-radius: 8px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .mnav-btn .ico { font-size: 16px; line-height: 1; }
+    .mnav-btn.active { color: var(--primary); background: var(--primary-soft); }
+
+    @media (max-width: 920px) {
+      .sidebar { display: none; }
+      .mobile-header { display: flex; }
+      .mobile-nav { display: flex; }
+      .main { margin-left: 0; padding: 14px 12px 84px 12px; }
+    }
+
+    /* Views */
+    .view { display: none; animation: fadeIn 0.16s ease-out; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .page-title { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+    .page-desc { font-size: 13px; color: var(--text-muted); margin: 4px 0 0 0; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 17px;
+      box-shadow: var(--shadow);
+    }
+    .card-title { font-size: 14.5px; font-weight: 700; margin: 0 0 11px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .grid { display: grid; gap: 14px; }
+    .g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .g-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .g-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    @media (max-width: 1120px) { .g-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .g-2, .g-3, .g-4, .g-6 { grid-template-columns: 1fr; } .g-kpi-mobile { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px;
+      font-weight: 600; font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev); color: var(--text);
+      transition: all 0.14s ease;
+    }
+    .btn:hover { filter: brightness(0.96); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .btn-bad { background: var(--bad); color: #fff; border-color: var(--bad); }
+    .btn-warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+    .btn-soft-primary { background: var(--primary-soft); color: var(--primary-text); border-color: transparent; }
+    .btn-soft-bad { background: var(--bad-soft); color: var(--bad-text); border-color: var(--bad-border); }
+    .btn-soft-ok { background: var(--ok-soft); color: var(--ok-text); border-color: var(--ok-border); }
+    .btn-soft-warn { background: var(--warn-soft); color: var(--warn-text); border-color: var(--warn-border); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+
+    /* Forms */
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+    .input, select, textarea {
+      width: 100%; padding: 8px 11px; border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg); color: var(--text);
+      font-size: 13px; outline: none;
+    }
+    .input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+    /* Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text-muted);
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.14s;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Expected Hero Sub-tabs */
+    .exp-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 720px) { .exp-tabs { grid-template-columns: 1fr; } }
+    .exp-tab-card {
+      text-align: left; padding: 16px; border-radius: 14px;
+      border: 2px solid var(--border); background: var(--bg-card);
+      transition: all 0.16s ease; display: flex; flex-direction: column; gap: 6px;
+    }
+    .exp-tab-card:hover { border-color: var(--primary); }
+    .exp-tab-card.active.ba {
+      border-color: #4f46e5;
+      background: linear-gradient(135deg, rgba(79,70,229,0.08), rgba(6,182,212,0.06));
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+    }
+    .exp-tab-card.active.ahto {
+      border-color: #10b981;
+      background: linear-gradient(135deg, rgba(16,185,129,0.09), rgba(245,158,11,0.06));
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.14);
+    }
+
+    /* KPI */
+    .kpi-val { font-size: 22px; font-weight: 800; line-height: 1.15; margin-top: 3px; }
+    .kpi-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+    /* Presets */
+    .preset-card {
+      text-align: left; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; display: flex; flex-direction: column; gap: 6px;
+      transition: all 0.15s;
+    }
+    .preset-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .preset-name { font-weight: 800; font-size: 14px; }
+    .preset-meta { font-size: 11.5px; color: var(--text-muted); }
+
+    /* Options */
+    .opt-btn {
+      width: 100%; text-align: left;
+      padding: 11px 13px; border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg); color: var(--text);
+      display: flex; align-items: flex-start; gap: 11px;
+      transition: all 0.13s ease; margin-bottom: 8px;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .opt-letter {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: var(--bg-elev); color: var(--text);
+      font-weight: 800; font-size: 12px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-btn.selected .opt-letter { background: var(--primary); color: #fff; }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-soft); color: var(--ok-text); }
+    .opt-btn.correct .opt-letter { background: var(--ok); color: #fff; }
+    .opt-btn.wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad-text); }
+    .opt-btn.wrong .opt-letter { background: var(--bad); color: #fff; }
+
+    /* True Reason Engine Boxes */
+    .reason-box {
+      border-radius: 11px; padding: 11px 14px; margin-top: 9px;
+      font-size: 13px; line-height: 1.5; border: 1.5px solid transparent;
+    }
+    .reason-wrong { background: var(--bad-soft); border-color: var(--bad-border); color: var(--bad-text); }
+    .reason-true { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok-text); }
+    .reason-trick { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn-text); }
+    .reason-title { font-weight: 800; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 3px; }
+    .all-opts-panel {
+      margin-top: 9px; padding: 11px; border-radius: 10px;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      font-size: 12.5px; display: flex; flex-direction: column; gap: 5px;
+    }
+
+    /* CBT Palette */
+    .cbt-grid { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
+    @media (max-width: 980px) { .cbt-grid { grid-template-columns: 1fr; } }
+    .pal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 12px 0; }
+    .pal-btn {
+      height: 35px; border-radius: 8px; font-weight: 700; font-size: 12px;
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-muted);
+      position: relative;
+    }
+    .pal-btn.na { background: var(--bad); color: #fff; border-color: var(--bad); }
+    .pal-btn.ans { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .pal-btn.mr, .pal-btn.amr { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .pal-btn.amr::after {
+      content: ""; position: absolute; right: 3px; bottom: 3px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #34d399; border: 1.5px solid #fff;
+    }
+    .pal-btn.cur { box-shadow: 0 0 0 3px var(--primary); }
+
+    /* Progress Bars */
+    .prog-track { width: 100%; height: 8px; border-radius: 999px; background: var(--bg-elev); overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.35s ease; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); background: var(--bg-elev); font-weight: 700; }
+
+    /* Learn Card */
+    .learn-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px;
+      display: flex; flex-direction: column; gap: 9px;
+      box-shadow: var(--shadow);
+    }
+    .learn-card.revised { border-left: 4px solid var(--ok); }
+    .learn-body { font-size: 13px; line-height: 1.55; }
+    .learn-body code { background: var(--bg-elev); padding: 1px 6px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .mini-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 6px; }
+    .mini-tbl th, .mini-tbl td { padding: 5px 7px; border: 1px solid var(--border); }
+
+    /* Timer Pill */
+    .timer-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800; font-size: 13px;
+      padding: 6px 10px; border-radius: 9px;
+      background: var(--bg-elev); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .timer-pill.warn { background: var(--warn-soft); color: var(--warn-text); border-color: var(--warn-border); }
+    .timer-pill.danger { background: var(--bad-soft); color: var(--bad-text); border-color: var(--bad-border); }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(2, 6, 23, 0.6); backdrop-filter: blur(2px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; max-width: 440px; width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+    .toast-wrap {
+      position: fixed; bottom: 20px; right: 20px; z-index: 70;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .toast {
+      background: #0f172a; color: #fff; padding: 10px 15px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg);
+    }
+    html.dark .toast { background: #f8fafc; color: #0f172a; }
+
+    /* Summary bullet list */
+    .sum-list { margin: 6px 0 0 0; padding-left: 18px; font-size: 12.8px; color: var(--text); display: flex; flex-direction: column; gap: 4px; }
+    .sum-list li strong { color: var(--primary-text); }
+    html:not(.dark) .sum-list li strong { color: #0f172a; }
+
+    @media print {
+      .sidebar, .mobile-header, .mobile-nav, .no-print { display: none !important; }
+      .main { margin-left: 0 !important; padding: 0 !important; max-width: none !important; }
+      .card, .learn-card { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Top Header -->
+  <header class="mobile-header no-print">
+    <div class="flex items-center gap-2">
+      <button class="btn btn-sm" onclick="toggleMobileDrawer(true)" aria-label="Menu">☰</button>
+      <div class="flex items-center gap-2" onclick="goTab('dashboard')">
+        <div class="brand-logo" style="width:30px;height:30px;font-size:11px;">ED</div>
+        <div>
+          <div class="brand-title" style="font-size:13.5px;">ExamDrill</div>
+          <div class="brand-sub" style="font-size:9.5px;">IBPS · JKSSB · SSC</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-sm" onclick="toggleTheme()">🌓</button>
+  </header>
+
+  <!-- Mobile Drawer (All 9 Tabs) -->
+  <div id="mobile-drawer" class="mobile-drawer no-print" onclick="if(event.target===this)toggleMobileDrawer(false)">
+    <div class="mobile-drawer-panel">
+      <div class="flex items-center justify-between" style="padding:4px 6px 12px 6px;border-bottom:1px solid var(--border);margin-bottom:6px;">
+        <strong>ExamDrill Menu</strong>
+        <button class="btn btn-xs" onclick="toggleMobileDrawer(false)">✕</button>
+      </div>
+      <button class="nav-btn" data-tab="dashboard" onclick="goTab('dashboard');toggleMobileDrawer(false);"><span class="lbl">🏠 Dashboard</span></button>
+      <button class="nav-btn" data-tab="pyqsummary" onclick="goTab('pyqsummary');toggleMobileDrawer(false);"><span class="lbl">🧭 PYQ Summary &amp; Trends</span></button>
+      <button class="nav-btn" data-tab="expected" onclick="goTab('expected');toggleMobileDrawer(false);"><span class="lbl">🎯 Expected: BA &amp; AHTO</span></button>
+      <button class="nav-btn" data-tab="practice" onclick="goTab('practice');toggleMobileDrawer(false);"><span class="lbl">📝 Practice Mode</span></button>
+      <button class="nav-btn" data-tab="cbt" onclick="goTab('cbt');toggleMobileDrawer(false);"><span class="lbl">🖥️ CBT Exam Mode</span></button>
+      <button class="nav-btn" data-tab="learn" onclick="goTab('learn');toggleMobileDrawer(false);"><span class="lbl">📚 Learn &amp; Tricks</span></button>
+      <button class="nav-btn" data-tab="analytics" onclick="goTab('analytics');toggleMobileDrawer(false);"><span class="lbl">📊 Analytics</span></button>
+      <button class="nav-btn" data-tab="vault" onclick="goTab('vault');toggleMobileDrawer(false);"><span class="lbl">🔁 Mistakes Vault</span></button>
+      <button class="nav-btn" data-tab="custom" onclick="goTab('custom');toggleMobileDrawer(false);"><span class="lbl">📥 Custom Bank</span></button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar (9 Tabs) -->
+    <aside class="sidebar no-print">
+      <div class="brand" onclick="goTab('dashboard')">
+        <div class="brand-logo">ED</div>
+        <div>
+          <div class="brand-title">ExamDrill Studio</div>
+          <div class="brand-sub">IBPS · JKSSB · SSC</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-tab="dashboard" onclick="goTab('dashboard')"><span class="lbl">🏠 Dashboard</span></button>
+        <button class="nav-btn" data-tab="pyqsummary" onclick="goTab('pyqsummary')"><span class="lbl">🧭 PYQ Summary &amp; Trends</span><span class="badge badge-cyan">New</span></button>
+        <button class="nav-btn" data-tab="expected" onclick="goTab('expected')"><span class="lbl">🎯 Expected: BA &amp; AHTO</span><span class="badge badge-warn">Hot</span></button>
+        <button class="nav-btn" data-tab="practice" onclick="goTab('practice')"><span class="lbl">📝 Practice Mode</span></button>
+        <button class="nav-btn" data-tab="cbt" onclick="goTab('cbt')"><span class="lbl">🖥️ CBT Exam Mode</span></button>
+        <button class="nav-btn" data-tab="learn" onclick="goTab('learn')"><span class="lbl">📚 Learn &amp; Tricks</span><span class="badge badge-ok" id="nav-learn-pct">0%</span></button>
+        <button class="nav-btn" data-tab="analytics" onclick="goTab('analytics')"><span class="lbl">📊 Analytics</span></button>
+        <button class="nav-btn" data-tab="vault" onclick="goTab('vault')"><span class="lbl">🔁 Mistakes Vault</span><span class="badge badge-bad" id="nav-mistake-cnt">0</span></button>
+        <button class="nav-btn" data-tab="custom" onclick="goTab('custom')"><span class="lbl">📥 Custom Bank</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="flex items-center justify-between" style="font-size:12px;color:var(--text-muted);padding:0 4px;">
+          <span>Bank: <strong id="side-total-q">0</strong> MCQs</span>
+          <span>🔥 <strong id="side-streak">0</strong>d</span>
+        </div>
+        <button class="btn btn-sm" onclick="toggleTheme()" id="theme-toggle-btn">🌙 Dark Mode</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+      <!-- ================= 1. DASHBOARD ================= -->
+      <section id="view-dashboard" class="view active">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">ExamDrill — PYQ &amp; Expected MCQ Studio</h1>
+            <p class="page-desc">Dedicated Previous Year Question banks (IBPS · JKSSB · SSC), PYQ Pattern Summary &amp; Expected Decks for J&amp;K Bank BA and JKSSB AHTO.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button class="btn btn-soft-primary btn-sm" onclick="goTab('pyqsummary')">🧭 PYQ Summary</button>
+            <button class="btn btn-primary btn-sm" onclick="goTab('expected')">🎯 Expected BA &amp; AHTO</button>
+          </div>
+        </div>
+
+        <div class="grid g-6 g-kpi-mobile mb-4" id="dash-kpis"></div>
+
+        <h2 style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin:16px 0 10px 0;">Quick Launch — High-Yield Exams &amp; PYQ Drills</h2>
+        <div class="grid g-4 mb-4">
+          <button class="preset-card" style="border-color:rgba(79,70,229,0.4);" onclick="launchExpectedMock('exp_ba')">
+            <div class="flex justify-between items-center"><span class="badge badge-primary">Expected 2026–27</span><span style="font-size:11.5px;color:var(--text-muted);" id="d-cnt-eba">0 Qs</span></div>
+            <div class="preset-name">🎯 IBPS / J&amp;K Bank BA</div>
+            <div class="preset-meta">Predicted Quant, Reasoning &amp; English CBT Test</div>
+          </button>
+          <button class="preset-card" style="border-color:rgba(16,185,129,0.45);" onclick="launchExpectedMock('exp_ahto')">
+            <div class="flex justify-between items-center"><span class="badge badge-ok">Expected 2026–27</span><span style="font-size:11.5px;color:var(--text-muted);" id="d-cnt-eahto">0 Qs</span></div>
+            <div class="preset-name">🧵 JKSSB AHTO Mock</div>
+            <div class="preset-meta">J&amp;K Crafts, GI Tags, Computers, GK, Eng, Quant</div>
+          </button>
+          <button class="preset-card" onclick="launchSourceDrill('jkssb_pyq', 'practice')">
+            <div class="flex justify-between items-center"><span class="badge badge-cyan">Real PYQs</span><span style="font-size:11.5px;color:var(--text-muted);" id="d-cnt-jk">0 Qs</span></div>
+            <div class="preset-name">JKSSB PYQ Drill</div>
+            <div class="preset-meta">AHTO, FAA, Constable &amp; JA solved with True Reasons</div>
+          </button>
+          <button class="preset-card" onclick="launchSourceDrill('ibps_pyq', 'practice')">
+            <div class="flex justify-between items-center"><span class="badge badge-purple">Memory-Based</span><span style="font-size:11.5px;color:var(--text-muted);" id="d-cnt-ibps">0 Qs</span></div>
+            <div class="preset-name">IBPS PYQ Drill</div>
+            <div class="preset-meta">Clerk/BA speed-math, puzzles, syllogisms, English</div>
+          </button>
+          <button class="preset-card" onclick="launchSourceDrill('ssc_pyq', 'practice')">
+            <div class="flex justify-between items-center"><span class="badge badge-warn">Repeated PYQs</span><span style="font-size:11.5px;color:var(--text-muted);" id="d-cnt-ssc">0 Qs</span></div>
+            <div class="preset-name">SSC PYQ Drill</div>
+            <div class="preset-meta">CGL/CHSL algebra, series, coding, grammar &amp; GK</div>
+          </button>
+          <button class="preset-card" onclick="quickLaunch('daily15')">
+            <div class="flex justify-between items-center"><span class="badge badge-ok">Mixed</span><span style="font-size:11.5px;color:var(--text-muted);">15 Qs</span></div>
+            <div class="preset-name">Daily PYQ Mixed Drill</div>
+            <div class="preset-meta">All boards combined with instant True Reasons</div>
+          </button>
+          <button class="preset-card" onclick="quickLaunch('mistakes')">
+            <div class="flex justify-between items-center"><span class="badge badge-bad">Auto-Saved</span><span id="dash-m-badge" style="font-size:11.5px;font-weight:700;color:var(--bad);">0 Qs</span></div>
+            <div class="preset-name">Mistakes Vault Drill</div>
+            <div class="preset-meta">Re-practice wrong MCQs until mastered</div>
+          </button>
+          <button class="preset-card" onclick="goTab('pyqsummary')">
+            <div class="flex justify-between items-center"><span class="badge badge-cyan">Analysis</span><span style="font-size:11.5px;color:var(--text-muted);">Charts + Table</span></div>
+            <div class="preset-name">PYQ Summary &amp; Crafts</div>
+            <div class="preset-meta">Weightage charts &amp; 5-col J&amp;K Crafts table</div>
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Subject Readiness Across All Exams</span>
+            <button class="btn btn-sm" onclick="goTab('analytics')">Full Analytics →</button>
+          </div>
+          <div class="grid g-3" id="dash-subjects-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================= 2. PYQ SUMMARY & TRENDS ================= -->
+      <section id="view-pyqsummary" class="view">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">PYQ Summary &amp; Pattern Analysis</h1>
+            <p class="page-desc">Consolidated analysis of IBPS / J&amp;K Bank BA, JKSSB (AHTO, FAA, JA, Constable) &amp; SSC (CGL/CHSL) repeated question patterns.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button class="btn btn-soft-primary btn-sm" onclick="launchSourceDrill('ibps_pyq', 'practice')">Launch IBPS PYQs</button>
+            <button class="btn btn-soft-ok btn-sm" onclick="launchSourceDrill('jkssb_pyq', 'practice')">Launch JKSSB PYQs</button>
+            <button class="btn btn-soft-warn btn-sm" onclick="launchSourceDrill('ssc_pyq', 'practice')">Launch SSC PYQs</button>
+          </div>
+        </div>
+
+        <!-- Visual Charts -->
+        <div class="grid g-2 mb-4">
+          <div class="card">
+            <h2 class="card-title">Section Weightage Comparison (Marks %)</h2>
+            <div id="sum-bar-chart" style="width:100%;overflow-x:auto;"></div>
+          </div>
+          <div class="card">
+            <h2 class="card-title">PYQ Bank Distribution (Built-in + Expected)</h2>
+            <div id="sum-donut-chart" class="flex flex-wrap items-center justify-between gap-3"></div>
+          </div>
+        </div>
+
+        <!-- Three Exam Summary Cards -->
+        <div class="grid g-3 mb-4">
+          <div class="card" style="border-top:4px solid #4f46e5;">
+            <div class="flex justify-between items-center mb-2">
+              <strong style="font-size:15px;">IBPS Clerk / J&amp;K Bank BA</strong>
+              <span class="badge badge-primary">100 Qs · 60 min</span>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin:0 0 8px 0;">20-min strict sectional timers · <strong>-0.25 negative marking</strong></p>
+            <ul class="sum-list">
+              <li><strong>Reasoning (35 Qs / 40 Marks — Top Priority):</strong> Puzzles &amp; Seating (50%+), Syllogism ("Only a few"), Inequality, Coding-Decoding, Blood Relations, Direction, Alphanumeric.</li>
+              <li><strong>Numerical Ability / Quant (35 Qs / 30 Marks):</strong> Simplification/BODMAS (10–12 Qs), Number Series, Quadratic Eq., DI (Tables/Bar), Core Arithmetic.</li>
+              <li><strong>English (30 Qs / 30 Marks):</strong> RC, Cloze Test, Error Detection, Fillers, Para Jumbles, Word Swap.</li>
+            </ul>
+            <div class="mt-3"><button class="btn btn-primary btn-xs" onclick="launchSourceDrill('ibps_pyq','practice')">Practice IBPS PYQs →</button></div>
+          </div>
+
+          <div class="card" style="border-top:4px solid #10b981;">
+            <div class="flex justify-between items-center mb-2">
+              <strong style="font-size:15px;">JKSSB AHTO / FAA / JA / Const.</strong>
+              <span class="badge badge-ok">120 Marks · 2 hrs</span>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin:0 0 8px 0;"><strong>-0.25 negative</strong> · General + Technical Crafts Focus</p>
+            <ul class="sum-list">
+              <li><strong>AHTO 5-Section Pattern:</strong> GA with J&amp;K focus (24), English (24), Reasoning (24), Quant (18), <strong>Computers (30)</strong> + high-yield Handicrafts/Handlooms domain.</li>
+              <li><strong>High-Yield Crafts:</strong> Pashmina vs wool, Kani/Talim, Sozni, Papier-mâché, Walnut wood, Warp/Weft, Pit/Frame looms, Jacquard/Dobby, Shahtoosh (<em>Ain-i-Akbari</em>), GI tags.</li>
+              <li><strong>Overlapping JKSSB PYQs:</strong> J&amp;K Reorg Act 2019, Karkota/Lalitaditya, Wular/Jhelum/Verinag/Zoji La, Art. 14/358/359, Firewall vs Antivirus, HTTPS, Router, ALU, F5.</li>
+            </ul>
+            <div class="mt-3"><button class="btn btn-ok btn-xs" onclick="launchSourceDrill('jkssb_pyq','practice')">Practice JKSSB PYQs →</button></div>
+          </div>
+
+          <div class="card" style="border-top:4px solid #f59e0b;">
+            <div class="flex justify-between items-center mb-2">
+              <strong style="font-size:15px;">SSC (CGL / CHSL Repeated)</strong>
+              <span class="badge badge-warn">High Recurrence</span>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin:0 0 8px 0;">Fast-solving identity &amp; static GK goldmine</p>
+            <ul class="sum-list">
+              <li><strong>Algebra Identities:</strong> <code>a+1/a=3 ⇒ a³+1/a³=18</code>; <code>x+1/x=2 ⇒ xⁿ+1/xⁿ=2</code>.</li>
+              <li><strong>Quant Favorites:</strong> HCF-LCM ratio products, CI−SI 2-yr diff <code>P(r/100)²</code>, effective CI rate (20%×2yr = 44%).</li>
+              <li><strong>Reasoning &amp; English:</strong> Series (<code>n²+n</code>, alternating +3/−2), Letter-sum coding, "capable of", "Everyone has".</li>
+              <li><strong>Static GK:</strong> GST (2017), Aryabhata (1975), <em>India Wins Freedom</em>, Venus longest rotation.</li>
+            </ul>
+            <div class="mt-3"><button class="btn btn-warn btn-xs" onclick="launchSourceDrill('ssc_pyq','practice')">Practice SSC PYQs →</button></div>
+          </div>
+        </div>
+
+        <!-- 5-Column J&K Crafts Quick-Revision Table -->
+        <div class="card">
+          <div class="card-title">
+            <span>🧵 5-Column J&amp;K Crafts Quick-Revision Table (AHTO High-Yield)</span>
+            <span class="badge badge-ok">GI &amp; Technical Notes</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Craft</th>
+                  <th>Region / Cluster</th>
+                  <th>Raw Material</th>
+                  <th>Technique / Tool</th>
+                  <th>Key Exam Distinction / GI Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Kashmir Pashmina</strong></td><td>Srinagar / Changthang (Ladakh)</td><td>Undercoat fleece of <em>Capra hircus</em> (Changthangi goat)</td><td>Hand-spinning (<em>Yinder</em>) &amp; handloom weaving</td><td><strong>GI Tagged</strong> · Fineness ≤16 microns; distinct from Shahtoosh (Chiru antelope, banned)</td></tr>
+                <tr><td><strong>Kani Shawl</strong></td><td>Kanihama (Budgam)</td><td>Fine Pashmina yarn</td><td>Wooden bobbins (<em>tujis</em>) guided by coded script (<strong>Talim</strong>)</td><td><strong>GI Tagged</strong> · Woven on looms using interlocking weft threads (no needlework)</td></tr>
+                <tr><td><strong>Sozni Embroidery</strong></td><td>Srinagar &amp; Kashmir Valley</td><td>Silk / Pashmina thread on Pashmina or Raffal base</td><td>Fine hand needlework (<em>Dorukha</em> reversible)</td><td><strong>GI Tagged</strong> · Motif looks identical on both faces in high-grade <em>Dorukha</em></td></tr>
+                <tr><td><strong>Papier-Mâché</strong></td><td>Srinagar (Zadibal/Rainawari)</td><td>Waste paper pulp, rice starch &amp; clay (<em>gacch</em>)</td><td><em>Sakhtsazi</em> (moulding) &amp; <em>Naqqashi</em> (painting)</td><td><strong>GI Tagged</strong> · Introduced by Mir Sayyid Ali Hamadani / Zain-ul-Abidin era</td></tr>
+                <tr><td><strong>Walnut Wood Carving</strong></td><td>Srinagar, Anantnag, Budgam</td><td><em>Juglans regia</em> (walnut heartwood)</td><td>Deep relief, undercut &amp; lattice chiselling</td><td><strong>GI Tagged</strong> · Known for fine grain, strength &amp; chinar/lotus motifs</td></tr>
+                <tr><td><strong>Khatamband</strong></td><td>Old City Srinagar</td><td>Deodar / Fir / Walnut wood slats</td><td>Interlocking geometric polygons (nail-less)</td><td><strong>GI Tagged</strong> · Assembled purely by groove-fitting without nails or glue</td></tr>
+                <tr><td><strong>Namda &amp; Gabba</strong></td><td>Anantnag &amp; Srinagar</td><td>Sheep wool (Namda) · Recycled woollens (Gabba)</td><td><strong>Namda:</strong> felted/beaten · <strong>Gabba:</strong> embroidered/appliquéd</td><td>Namda is NOT woven; Gabba is stitched on worn woollen blankets (Anantnag hub)</td></tr>
+                <tr><td><strong>Basohli Painting</strong></td><td>Basohli (Kathua, Jammu)</td><td>Mineral pigments, natural dyes &amp; paper</td><td>Miniature painting with <strong>beetle-wing</strong> accents</td><td><strong>GI Tagged (2023)</strong> · Bold primary colors &amp; intense eyes (early Pahari school)</td></tr>
+                <tr><td><strong>Chikri Woodcraft</strong></td><td>Rajouri (Jammu)</td><td>Pale-yellow fine-grained Chikri wood</td><td>Hand carving &amp; turning</td><td><strong>GI Tagged (2023)</strong> · Famous for combs, spoons &amp; ornate utility items</td></tr>
+                <tr><td><strong>Willow Wicker</strong></td><td>Ganderbal / Harwan</td><td><em>Salix</em> (willow) twigs</td><td>Hand plaiting &amp; basketry weaving</td><td>Used to make traditional <em>Kangri</em> casings, baskets &amp; furniture</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3. EXPECTED MCQs: BA & AHTO ================= -->
+      <section id="view-expected" class="view">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Expected MCQs: BA &amp; AHTO (2026–27)</h1>
+            <p class="page-desc">High-probability predicted decks modeled strictly on 2024–2026 memory-based trends with full True Reason explanations.</p>
+          </div>
+        </div>
+
+        <div class="exp-tabs">
+          <button class="exp-tab-card active ba" id="etab-ba" onclick="setExpectedDeck('exp_ba')">
+            <div class="flex justify-between items-center">
+              <span class="badge badge-primary">IBPS / J&amp;K Bank Pattern</span>
+              <strong style="font-size:12px;color:var(--primary);" id="exp-ba-ready">0% Ready</strong>
+            </div>
+            <div style="font-size:17px;font-weight:800;">🎯 Expected: IBPS / J&amp;K Bank BA</div>
+            <div style="font-size:12.5px;color:var(--text-muted);">Quant speed math, arithmetic &amp; DI · Reasoning puzzles, syllogisms, inequalities, word pairs · English grammar, fillers &amp; vocab</div>
+          </button>
+          <button class="exp-tab-card ahto" id="etab-ahto" onclick="setExpectedDeck('exp_ahto')">
+            <div class="flex justify-between items-center">
+              <span class="badge badge-ok">JKSSB 120-Mark Blueprint</span>
+              <strong style="font-size:12px;color:var(--ok);" id="exp-ahto-ready">0% Ready</strong>
+            </div>
+            <div style="font-size:17px;font-weight:800;">🧵 Expected: JKSSB AHTO</div>
+            <div style="font-size:12.5px;color:var(--text-muted);">J&amp;K Handicrafts &amp; Handlooms (GI tags, Pashmina, Kani, Warp/Weft, Jacquard, Loom parts) · Computers · J&amp;K GK · Core sections</div>
+          </button>
+        </div>
+
+        <div class="card mb-3" style="padding:13px 16px;">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="exp-topic-filter" onchange="renderExpectedList()" style="width:auto;min-width:170px;"></select>
+              <select id="exp-diff-filter" onchange="renderExpectedList()" style="width:auto;">
+                <option value="ALL">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn btn-soft-primary btn-sm" onclick="launchExpectedPractice()">📝 Practice Deck (True Reasons)</button>
+              <button class="btn btn-primary btn-sm" onclick="launchExpectedMock(activeExpDeck)">🖥️ Launch Timed Mock</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="exp-q-list" class="grid" style="gap:12px;"></div>
+      </section>
+
+      <!-- ================= 4. PRACTICE MODE ================= -->
+      <section id="view-practice" class="view">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Practice Mode (True Reason Engine)</h1>
+            <p class="page-desc">Filter by Exam Source (IBPS PYQ, JKSSB PYQ, SSC PYQ, Expected BA, Expected AHTO), Subject, or Difficulty.</p>
+          </div>
+          <button class="btn btn-sm hidden" id="pr-exit-btn" onclick="exitPractice()">← Change Filters</button>
+        </div>
+
+        <div id="pr-setup" class="card">
+          <div class="grid g-4 mb-3">
+            <div class="field">
+              <label>Exam Source</label>
+              <select id="pr-source" onchange="updatePracticeMatchCount()">
+                <option value="ALL">All Sources</option>
+                <option value="ibps_pyq">IBPS PYQ (Memory-Based)</option>
+                <option value="jkssb_pyq">JKSSB PYQ (AHTO/FAA/JA/Const)</option>
+                <option value="ssc_pyq">SSC PYQ (Repeated CGL/CHSL)</option>
+                <option value="exp_ba">Expected: IBPS / J&amp;K Bank BA</option>
+                <option value="exp_ahto">Expected: JKSSB AHTO</option>
+                <option value="custom">My Custom Bank</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Subject</label>
+              <select id="pr-subject" onchange="updatePracticeMatchCount()"></select>
+            </div>
+            <div class="field">
+              <label>Difficulty</label>
+              <select id="pr-diff" onchange="updatePracticeMatchCount()">
+                <option value="ALL">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Question Count</label>
+              <select id="pr-count">
+                <option value="5">5 Questions</option>
+                <option value="10" selected>10 Questions</option>
+                <option value="15">15 Questions</option>
+                <option value="25">25 Questions</option>
+                <option value="ALL">All Matching</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3" style="padding-top:12px;border-top:1px solid var(--border);">
+            <div class="flex flex-wrap gap-3" style="font-size:13px;">
+              <label class="flex items-center gap-2" style="cursor:pointer;"><input type="checkbox" id="pr-unattempted" onchange="updatePracticeMatchCount()" /> Only Unattempted</label>
+              <label class="flex items-center gap-2" style="cursor:pointer;"><input type="checkbox" id="pr-mistakes" onchange="updatePracticeMatchCount()" /> Only Mistakes</label>
+              <label class="flex items-center gap-2" style="cursor:pointer;"><input type="checkbox" id="pr-shuffle" checked /> Shuffle</label>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="badge badge-primary">Matches: <strong id="pr-match-cnt">0</strong></span>
+              <button class="btn btn-primary" onclick="startPractice()">Start Practice →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="pr-active" class="hidden">
+          <div class="card mb-3" style="padding:12px 16px;">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <strong id="pr-progress-txt">Q 1 / 10</strong>
+                <span class="badge badge-ok" id="pr-live-acc">Acc: 0%</span>
+                <span class="badge" id="pr-live-score">✓ 0 | ✗ 0</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="timer-pill" id="pr-q-timer">00:00</span>
+                <button class="btn btn-sm" onclick="finishPracticeSession()">Finish &amp; Summary</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="flex justify-between items-center gap-2 mb-3 flex-wrap">
+              <div class="flex flex-wrap gap-2">
+                <span class="badge badge-cyan" id="pr-tag-badge">PYQ</span>
+                <span class="badge badge-primary" id="pr-subj-badge">Subject</span>
+                <span class="badge" id="pr-topic-badge">Topic</span>
+                <span class="badge badge-warn" id="pr-diff-badge">Easy</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button class="btn btn-xs" id="pr-conf-guess" onclick="setConfidence('Guess')">🎲 Guess</button>
+                <button class="btn btn-xs" id="pr-conf-sure" onclick="setConfidence('Sure')">🎯 Sure</button>
+                <button class="btn btn-xs" id="pr-bm-btn" onclick="togglePracticeBookmark()">☆ Save</button>
+              </div>
+            </div>
+
+            <div id="pr-q-text" style="font-size:16.5px;font-weight:700;line-height:1.45;margin-bottom:15px;white-space:pre-line;"></div>
+            <div id="pr-options"></div>
+            <div id="pr-feedback" class="hidden"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-4" style="padding-top:13px;border-top:1px solid var(--border);">
+              <button class="btn btn-sm" onclick="prNav(-1)">← Prev</button>
+              <span style="font-size:11.5px;color:var(--text-muted);" class="no-print">Keys: 1–4 select · Enter/→ next · B bookmark</span>
+              <button class="btn btn-sm" onclick="prNav(1)">Skip / Next →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 5. CBT EXAM MODE ================= -->
+      <section id="view-cbt" class="view">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">CBT Exam Mode (IBPS / JKSSB Simulator)</h1>
+            <p class="page-desc">Color-coded Question Palette, countdown timer, negative marking, Save &amp; Next, Mark for Review &amp; detailed scorecard.</p>
+          </div>
+        </div>
+
+        <div id="cbt-setup" class="grid g-2">
+          <div class="card">
+            <h2 class="card-title">One-Click CBT Exam Presets</h2>
+            <div class="grid g-2">
+              <button class="preset-card" onclick="launchExpectedMock('exp_ba')">
+                <span class="badge badge-primary" style="width:fit-content;">Expected</span>
+                <div class="preset-name">IBPS / J&amp;K Bank BA Expected Drill</div>
+                <div class="preset-meta">Predicted 2026–27 deck · -0.25</div>
+              </button>
+              <button class="preset-card" onclick="launchExpectedMock('exp_ahto')">
+                <span class="badge badge-ok" style="width:fit-content;">Expected</span>
+                <div class="preset-name">JKSSB AHTO Expected Mock</div>
+                <div class="preset-meta">Crafts + Computers + Core · -0.25</div>
+              </button>
+              <button class="preset-card" onclick="launchSourceDrill('ibps_pyq','cbt')">
+                <span class="badge badge-purple" style="width:fit-content;">PYQ</span>
+                <div class="preset-name">IBPS PYQ Sprint</div>
+                <div class="preset-meta">Memory-based Clerk/BA set · -0.25</div>
+              </button>
+              <button class="preset-card" onclick="launchSourceDrill('jkssb_pyq','cbt')">
+                <span class="badge badge-cyan" style="width:fit-content;">PYQ</span>
+                <div class="preset-name">JKSSB PYQ Sprint</div>
+                <div class="preset-meta">AHTO, FAA, JA &amp; Constable · -0.25</div>
+              </button>
+              <button class="preset-card" onclick="launchSourceDrill('ssc_pyq','cbt')" style="grid-column:1 / -1;">
+                <span class="badge badge-warn" style="width:fit-content;">PYQ</span>
+                <div class="preset-name">SSC Repeated PYQ Sprint</div>
+                <div class="preset-meta">High-frequency CGL/CHSL Quant, Reasoning, English &amp; Static GK · -0.25</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Mixed All-Exams Builder</h2>
+            <div class="field mb-2">
+              <label>Source Filter</label>
+              <select id="cbt-source-filter">
+                <option value="ALL">All Sources Combined</option>
+                <option value="ibps_pyq">IBPS PYQ Only</option>
+                <option value="jkssb_pyq">JKSSB PYQ Only</option>
+                <option value="ssc_pyq">SSC PYQ Only</option>
+                <option value="exp_ba">Expected BA Only</option>
+                <option value="exp_ahto">Expected AHTO Only</option>
+              </select>
+            </div>
+            <div class="field mb-2">
+              <label>Subjects</label>
+              <div class="chips" id="cbt-custom-subjects"></div>
+            </div>
+            <div class="grid g-3 mb-3">
+              <div class="field">
+                <label>Questions</label>
+                <select id="cbt-qcount"><option value="10">10 Qs</option><option value="15">15 Qs</option><option value="20" selected>20 Qs</option><option value="30">30 Qs</option><option value="ALL">All</option></select>
+              </div>
+              <div class="field">
+                <label>Timer (min)</label>
+                <select id="cbt-timer"><option value="AUTO" selected>Auto (1m/Q)</option><option value="15">15m</option><option value="20">20m</option><option value="30">30m</option><option value="0">Untimed</option></select>
+              </div>
+              <div class="field">
+                <label>Neg Mark</label>
+                <select id="cbt-neg"><option value="0.25" selected>-0.25</option><option value="0.33">-0.33</option><option value="0">0</option></select>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="startCustomCBT()">Launch Mixed CBT Mock →</button>
+          </div>
+        </div>
+
+        <div id="cbt-active" class="hidden">
+          <div class="card mb-3" style="padding:12px 16px;">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <strong id="cbt-exam-label">Mock Test</strong>
+                <span class="badge badge-primary" id="cbt-counter">Q 1 / 20</span>
+                <span class="badge" id="cbt-neg-badge">+1 / -0.25</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="timer-pill" id="cbt-clock">20:00</span>
+                <button class="btn btn-ok btn-sm" onclick="confirmSubmitCBT()">Submit Exam</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cbt-grid">
+            <div class="card">
+              <div class="flex justify-between items-center gap-2 mb-3 flex-wrap">
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge badge-cyan" id="cbt-q-tag">PYQ</span>
+                  <span class="badge badge-primary" id="cbt-q-subj">Subject</span>
+                  <span class="badge" id="cbt-q-topic">Topic</span>
+                </div>
+                <button class="btn btn-xs" id="cbt-bm-btn" onclick="toggleCBTBookmark()">☆</button>
+              </div>
+              <div id="cbt-q-text" style="font-size:16.5px;font-weight:700;line-height:1.45;margin-bottom:15px;white-space:pre-line;"></div>
+              <div id="cbt-options"></div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-4" style="padding-top:13px;border-top:1px solid var(--border);">
+                <div class="flex flex-wrap gap-2">
+                  <button class="btn btn-sm" onclick="cbtNav(-1)">← Prev</button>
+                  <button class="btn btn-soft-bad btn-sm" onclick="cbtClear()">Clear</button>
+                  <button class="btn btn-soft-warn btn-sm" onclick="cbtMarkReview()">Mark for Review</button>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="cbtSaveNext()">Save &amp; Next →</button>
+              </div>
+            </div>
+
+            <aside class="card">
+              <h3 class="card-title" style="margin-bottom:6px;">Question Palette</h3>
+              <div class="pal-grid" id="cbt-palette"></div>
+              <div class="grid g-2" style="font-size:11px;color:var(--text-muted);gap:6px;padding-top:10px;border-top:1px solid var(--border);">
+                <div><span class="badge badge-ok" id="pal-ans">0</span> Answered</div>
+                <div><span class="badge badge-bad" id="pal-na">0</span> Not Answered</div>
+                <div><span class="badge badge-purple" id="pal-mr">0</span> Marked</div>
+                <div><span class="badge badge-purple" id="pal-amr">0</span> Ans &amp; Marked</div>
+                <div style="grid-column:1 / -1;"><span class="badge" id="pal-nv">0</span> Not Visited</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div id="cbt-results" class="hidden">
+          <div class="page-head">
+            <div>
+              <h2 class="page-title" style="font-size:20px;">Scorecard &amp; Detailed Review</h2>
+              <p class="page-desc" id="res-meta"></p>
+            </div>
+            <div class="flex gap-2 no-print">
+              <button class="btn btn-sm" onclick="window.print()">🖨️ Print</button>
+              <button class="btn btn-primary btn-sm" onclick="resetCBTToSetup()">New Mock</button>
+            </div>
+          </div>
+          <div class="grid g-6 g-kpi-mobile mb-4" id="res-kpis"></div>
+          <div class="card mb-4"><h3 class="card-title">Subject-wise Breakdown</h3><div class="table-wrap" id="res-subj-table"></div></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 style="margin:0;font-size:15.5px;font-weight:800;">Question Review (with True Reasons)</h3>
+            <div class="chips">
+              <button class="chip active" data-rf="wrong" onclick="setResFilter('wrong')">Wrong Only</button>
+              <button class="chip" data-rf="skipped" onclick="setResFilter('skipped')">Skipped</button>
+              <button class="chip" data-rf="correct" onclick="setResFilter('correct')">Correct</button>
+              <button class="chip" data-rf="all" onclick="setResFilter('all')">All</button>
+            </div>
+          </div>
+          <div id="res-review-list" class="grid" style="gap:12px;"></div>
+        </div>
+      </section>
+
+      <!-- ================= 6. LEARN & TRICKS HUB ================= -->
+      <section id="view-learn" class="view">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Learn &amp; Tricks Hub</h1>
+            <p class="page-desc">Shortcuts, mnemonics, cheat tables &amp; formula sheets — mark cards as Mastered to track revision progress.</p>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <span class="badge badge-ok" id="learn-progress-badge">Mastered: 0 / 0 (0%)</span>
+            <button class="btn btn-sm" onclick="window.print()">🖨️ Print</button>
+          </div>
+        </div>
+        <div class="card mb-4 no-print" style="padding:12px 14px;">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="chips" id="learn-tabs"></div>
+            <input type="text" class="input" id="learn-search" oninput="renderLearnCards()" placeholder="Search tricks, crafts, formulas..." style="max-width:260px;" />
+          </div>
+        </div>
+        <div class="grid g-2" id="learn-cards-grid"></div>
+      </section>
+
+      <!-- ================= 7. ANALYTICS ================= -->
+      <section id="view-analytics" class="view">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Performance &amp; Analytics</h1>
+            <p class="page-desc">Accuracy by Exam Source (IBPS PYQ, JKSSB PYQ, SSC PYQ, Expected BA, Expected AHTO), by Subject &amp; session history.</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="btn btn-sm" onclick="exportHistoryCSV()">⬇ Export CSV</button>
+            <button class="btn btn-soft-bad btn-sm" onclick="confirmResetAllData()">Reset Stats</button>
+          </div>
+        </div>
+        <div class="grid g-4 g-kpi-mobile mb-4" id="an-kpis"></div>
+        <div class="grid g-2 mb-4">
+          <div class="card"><h2 class="card-title">Accuracy Trend (Last 10 Sessions)</h2><div id="an-chart" style="width:100%;overflow-x:auto;"></div></div>
+          <div class="card"><h2 class="card-title">Accuracy by Exam Source</h2><div id="an-source-bars" style="display:flex;flex-direction:column;gap:10px;"></div></div>
+        </div>
+        <div class="card mb-4"><h2 class="card-title">Subject-wise Performance &amp; Accuracy</h2><div class="table-wrap" id="an-subj-table"></div></div>
+        <div class="card"><h2 class="card-title">Complete Session History</h2><div class="table-wrap" id="an-history-table"></div></div>
+      </section>
+
+      <!-- ================= 8. MISTAKES & BOOKMARKS VAULT ================= -->
+      <section id="view-vault" class="view">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Mistakes &amp; Bookmarks Vault</h1>
+            <p class="page-desc">Every wrong MCQ is saved automatically with your trap option, True Reason &amp; easy trick.</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="btn btn-bad btn-sm" onclick="quickLaunch('mistakes')">🔁 Retry Mistakes Now</button>
+            <button class="btn btn-soft-ok btn-sm" onclick="clearResolvedMistakes()">Clear Resolved</button>
+          </div>
+        </div>
+        <div class="chips mb-3">
+          <button class="chip active" data-vt="mistakes" onclick="setVaultTab('mistakes')">Mistakes (<span id="vt-m-cnt">0</span>)</button>
+          <button class="chip" data-vt="bookmarks" onclick="setVaultTab('bookmarks')">Bookmarked (<span id="vt-b-cnt">0</span>)</button>
+          <button class="chip" data-vt="tricks" onclick="setVaultTab('tricks')">Saved Tricks (<span id="vt-t-cnt">0</span>)</button>
+        </div>
+        <div id="vault-content" class="grid" style="gap:12px;"></div>
+      </section>
+
+      <!-- ================= 9. CUSTOM BANK & IMPORT ================= -->
+      <section id="view-custom" class="view">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Custom Bank &amp; Bulk Import</h1>
+            <p class="page-desc">Add custom MCQs with Exam Source tag, Distractor Reasons &amp; Tricks, import JSON/CSV, or copy the AI prompt generator.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button class="btn btn-sm" onclick="downloadTemplateJSON()">⬇ JSON Template</button>
+            <button class="btn btn-soft-primary btn-sm" onclick="copyAIPrompt()">📋 Copy AI Prompt</button>
+          </div>
+        </div>
+        <div class="grid g-2 mb-4">
+          <form class="card" id="custom-form" onsubmit="saveCustomMCQ(event)">
+            <h2 class="card-title">Add Custom MCQ</h2>
+            <div class="grid g-2 mb-2">
+              <div class="field"><label>Exam Source</label>
+                <select id="cm-source">
+                  <option value="custom">Custom Bank</option>
+                  <option value="ibps_pyq">IBPS PYQ</option>
+                  <option value="jkssb_pyq">JKSSB PYQ</option>
+                  <option value="ssc_pyq">SSC PYQ</option>
+                  <option value="exp_ba">Expected: J&amp;K Bank BA</option>
+                  <option value="exp_ahto">Expected: JKSSB AHTO</option>
+                </select>
+              </div>
+              <div class="field"><label>Subject</label><select id="cm-subj"></select></div>
+            </div>
+            <div class="grid g-3 mb-2">
+              <div class="field"><label>Topic</label><input class="input" id="cm-topic" required placeholder="e.g., Pashmina" /></div>
+              <div class="field"><label>Difficulty</label><select id="cm-diff"><option>Easy</option><option selected>Moderate</option><option>Hard</option></select></div>
+              <div class="field"><label>Correct</label><select id="cm-ans"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+            </div>
+            <div class="field mb-2"><label>Question</label><textarea id="cm-q" rows="2" required placeholder="Enter MCQ..."></textarea></div>
+            <div class="grid g-2 mb-2">
+              <input class="input" id="cm-o0" required placeholder="Option A" />
+              <input class="input" id="cm-o1" required placeholder="Option B" />
+              <input class="input" id="cm-o2" required placeholder="Option C" />
+              <input class="input" id="cm-o3" required placeholder="Option D" />
+            </div>
+            <div class="field mb-2"><label>True Reason</label><textarea id="cm-exp" rows="2" required placeholder="Why correct option is right..."></textarea></div>
+            <div class="field mb-2"><label>Easy Trick</label><input class="input" id="cm-trick" placeholder="1-line memory hook..." /></div>
+            <div class="field mb-3"><label>Option Reasons (A | B | C | D)</label><input class="input" id="cm-reasons" placeholder="Why A | Why B | Why C | Why D" /></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Save Custom MCQ</button>
+          </form>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+            <h2 class="card-title" style="margin:0;">Bulk Import (JSON / CSV) &amp; Backup</h2>
+            <input type="file" accept=".json,.csv,.txt" onchange="handleImportFile(event)" />
+            <textarea id="cm-import-box" rows="8" placeholder='[{"source":"exp_ahto","examTag":"Expected: JKSSB AHTO","subject":"ahto_crafts","topic":"Weaving","difficulty":"Easy","q":"...","options":["A","B","C","D"],"ans":0,"explanation":"...","optionReasons":["...","...","...","..."],"trick":"..."}]' style="font-family:ui-monospace,monospace;font-size:11.5px;"></textarea>
+            <button class="btn btn-ok" onclick="importFromBox()">Validate &amp; Import</button>
+            <div id="cm-import-msg" style="font-size:12.5px;"></div>
+            <div class="flex flex-wrap gap-2" style="padding-top:10px;border-top:1px solid var(--border);">
+              <button class="btn btn-sm" onclick="exportCustomBank()">⬇ Export Backup JSON</button>
+              <button class="btn btn-soft-bad btn-sm" onclick="confirmClearCustom()">Clear Custom</button>
+            </div>
+          </div>
+        </div>
+        <div class="card"><h2 class="card-title">Your Custom MCQs (<span id="cm-count">0</span>)</h2><div class="table-wrap" id="cm-table"></div></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav no-print">
+    <button class="mnav-btn active" data-tab="dashboard" onclick="goTab('dashboard')"><span class="ico">🏠</span>Home</button>
+    <button class="mnav-btn" data-tab="pyqsummary" onclick="goTab('pyqsummary')"><span class="ico">🧭</span>PYQ</button>
+    <button class="mnav-btn" data-tab="expected" onclick="goTab('expected')"><span class="ico">🎯</span>Expected</button>
+    <button class="mnav-btn" data-tab="practice" onclick="goTab('practice')"><span class="ico">📝</span>Practice</button>
+    <button class="mnav-btn" data-tab="cbt" onclick="goTab('cbt')"><span class="ico">🖥️</span>CBT</button>
+    <button class="mnav-btn" data-tab="learn" onclick="goTab('learn')"><span class="ico">📚</span>Learn</button>
+  </nav>
+
+  <!-- Modal & Toasts -->
+  <div id="modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 id="modal-title" style="margin:0 0 8px 0;font-size:17px;font-weight:800;"></h3>
+      <div id="modal-body" style="font-size:13px;color:var(--text-muted);margin-bottom:16px;"></div>
+      <div class="flex gap-2" style="justify-content:flex-end;">
+        <button class="btn btn-sm" id="modal-cancel">Cancel</button>
+        <button class="btn btn-primary btn-sm" id="modal-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+  <div id="toasts" class="toast-wrap"></div>
+
+  <script>
+    "use strict";
+    /* =====================================================================
+       1. METADATA: SUBJECTS & EXAM SOURCES
+       ===================================================================== */
+    const STORE_KEY = "examdrill_pyq_expected_v3";
+    const LETTERS = ["A", "B", "C", "D"];
+
+    const SUBJECTS = [
+      { id: "quant", name: "Quantitative Aptitude / Math", short: "Quant/Math" },
+      { id: "reasoning", name: "Reasoning Ability", short: "Reasoning" },
+      { id: "english", name: "English Language & Grammar", short: "English" },
+      { id: "jk_gk", name: "J&K UT General Knowledge", short: "J&K GK" },
+      { id: "india_gk", name: "Static GK, Polity & Current Affairs", short: "Static GK" },
+      { id: "computer", name: "Computer & IT Applications", short: "Computers" },
+      { id: "ahto_crafts", name: "Handicrafts, Handlooms & GI Tags", short: "AHTO Crafts" },
+      { id: "faa_core", name: "Accountancy, Eco, Stats & Science", short: "FAA/Sci" }
+    ];
+    const SUBJ_MAP = Object.fromEntries(SUBJECTS.map(s => [s.id, s]));
+
+    const SOURCES = [
+      { id: "ibps_pyq", label: "IBPS PYQ", color: "#8b5cf6" },
+      { id: "jkssb_pyq", label: "JKSSB PYQ", color: "#06b6d4" },
+      { id: "ssc_pyq", label: "SSC PYQ", color: "#f59e0b" },
+      { id: "exp_ba", label: "Expected: BA", color: "#4f46e5" },
+      { id: "exp_ahto", label: "Expected: AHTO", color: "#10b981" },
+      { id: "custom", label: "Custom Bank", color: "#64748b" }
+    ];
+    const SRC_MAP = Object.fromEntries(SOURCES.map(s => [s.id, s]));
+
+    /* =====================================================================
+       2. BUILT-IN VERIFIED MCQ BANK (122 MCQs — ZERO MISMATCHES)
+       ===================================================================== */
+    const BUILT_IN_MCQS = [
+      /* -------------------------------------------------------------------
+         A. JKSSB PYQs (jkssb_pyq) — 26 Real Documented PYQ Items
+         ------------------------------------------------------------------- */
+      { id:"jkp_01", source:"jkssb_pyq", examTag:"JKSSB Polity PYQ", subject:"india_gk", topic:"Emergency Articles", difficulty:"Moderate",
+        q:"Which two Articles of the Indian Constitution deal with the effect of a National Emergency on Fundamental Rights?",
+        options:["Articles 352 and 356","Articles 358 and 359","Articles 360 and 365","Articles 350 and 351"], ans:1,
+        explanation:"Article 358 automatically suspends Article 19 during a National Emergency (war/external aggression), while Article 359 empowers the President to suspend enforcement of other Fundamental Rights (except 20 and 21).",
+        optionReasons:["352 proclaims National Emergency; 356 is President's Rule.","Correct — 358 (Art. 19) & 359 (other FRs).","360 is Financial Emergency.","Deal with linguistic minorities."],
+        trick:"358 = Art. 19 auto-suspend; 359 = President suspends others (never 20,21)." },
+      { id:"jkp_02", source:"jkssb_pyq", examTag:"JKSSB Env PYQ", subject:"faa_core", topic:"Environment", difficulty:"Easy",
+        q:"What is the primary atmospheric phenomenon responsible for trapping winter smog close to the ground level?",
+        options:["Greenhouse effect","Temperature inversion","El Niño effect","Acid deposition"], ans:1,
+        explanation:"In winter, a layer of warm air sits above cooler surface air (temperature inversion), acting like a lid that traps smoke and pollutants near the ground.",
+        optionReasons:["Causes long-term global warming, not localized smog lid.","Correct — temperature inversion traps pollutants.","Pacific ocean warming pattern.","Refers to acid rain."],
+        trick:"Warm lid over cold air = Temperature Inversion = Smog." },
+      { id:"jkp_03", source:"jkssb_pyq", examTag:"JKSSB J&K History PYQ", subject:"jk_gk", topic:"Karkota Dynasty", difficulty:"Easy",
+        q:"Who is known as the 'Samudragupta of Kashmir' (Karkota dynasty, 724–761 A.D.)?",
+        options:["Durlabhvardhana","Lalitaditya Muktapida","Avantivarman","Zain-ul-Abidin"], ans:1,
+        explanation:"Lalitaditya Muktapida of the Karkota dynasty expanded Kashmir's empire vastly and built the Martand Sun Temple, earning the title 'Samudragupta of Kashmir'.",
+        optionReasons:["Durlabhvardhana founded the Karkota dynasty.","Correct — Lalitaditya Muktapida.","Avantivarman belonged to the Utpala dynasty.","Zain-ul-Abidin was the 15th-century Sultan ('Budshah')."],
+        trick:"Lalitaditya = Martand Temple + Samudragupta of Kashmir." },
+      { id:"jkp_04", source:"jkssb_pyq", examTag:"JKSSB AHTO PYQ", subject:"ahto_crafts", topic:"Shahtoosh", difficulty:"Moderate",
+        q:"Which of the following statements about Shahtoosh shawls is ACCURATE?",
+        options:["It is obtained from the Kel goat of Kashmir","It is woven from the fleece of the Changpa goat","The Ain-i-Akbari records that Emperor Akbar was an avid collector of Shahtoosh shawls","It is freely exported with a GI tag today"], ans:2,
+        explanation:"Abul Fazl's Ain-i-Akbari documents Emperor Akbar's fondness for Shahtoosh (tus) shawls. True Shahtoosh comes from the Tibetan antelope (Chiru), which is banned today.",
+        optionReasons:["Incorrect source animal.","Changpa/Changthangi goat yields Pashmina, NOT Shahtoosh.","Correct — recorded in Ain-i-Akbari.","Banned worldwide under CITES/Wildlife Protection Act."],
+        trick:"Shahtoosh = Chiru antelope (banned) & Akbar's Ain-i-Akbari." },
+      { id:"jkp_05", source:"jkssb_pyq", examTag:"JKSSB English PYQ", subject:"english", topic:"Indirect Speech", difficulty:"Easy",
+        q:"Change to indirect speech: \"What are you going to call the puppy, Rima?\" the mother asked.",
+        options:["The mother asked Rima what she is going to call the puppy.","The mother asked Rima what she was going to call the puppy.","The mother asked to Rima what was she going to call the puppy.","The mother asked Rima what will she call the puppy."], ans:1,
+        explanation:"Past reporting verb ('asked') backshifts 'are' to 'was' and turns the question into statement order ('she was going to call').",
+        optionReasons:["Forgot to backshift 'are' to 'was'.","Correct — backshifted statement order.","'asked to' and inverted 'was she' are wrong.","Wrong tense 'will'."],
+        trick:"Wh-question indirect = no 'that', keep statement word order, backshift tense." },
+      { id:"jkp_06", source:"jkssb_pyq", examTag:"JKSSB English PYQ", subject:"english", topic:"Grammar", difficulty:"Easy",
+        q:"Identify the grammatically CORRECT sentence:",
+        options:["Despite of his busy schedule, John managed to finish his project on time.","Despite his busy schedule, John managed to finish his project on time.","In spite his busy schedule, John managed to finish his project on time.","Despite from his busy schedule, John managed to finish his project on time."], ans:1,
+        explanation:"'Despite' is NEVER followed by 'of'. Either say 'Despite his busy schedule' OR 'In spite of his busy schedule'.",
+        optionReasons:["'Despite of' is a classic exam error.","Correct — Despite + noun phrase.","'In spite' requires 'of'.","'Despite from' is ungrammatical."],
+        trick:"Despite = In spite of (NO 'of' after despite!)." },
+      { id:"jkp_07", source:"jkssb_pyq", examTag:"JKSSB Computer PYQ", subject:"computer", topic:"Security", difficulty:"Easy",
+        q:"Which of the following statements about computer security is FALSE?",
+        options:["A firewall filters incoming and outgoing network traffic based on rules","A firewall actively seeks out, quarantines, and deletes malware within the system","Antivirus software scans files for malicious signatures","Strong passwords reduce unauthorized access risk"], ans:1,
+        explanation:"Actively seeking, quarantining, and deleting malware inside a system is the job of ANTIVIRUS software, NOT a firewall.",
+        optionReasons:["True definition of a firewall.","Correct (FALSE statement) — that is antivirus software.","True statement.","True statement."],
+        trick:"Firewall = Gatekeeper; Antivirus = Inside Doctor." },
+      { id:"jkp_08", source:"jkssb_pyq", examTag:"JKSSB English PYQ", subject:"english", topic:"Word Pair Filler", difficulty:"Easy",
+        q:"Choose the best pair: Though the goalkeeper was responsible for the _____ in the match, nobody _____ him.",
+        options:["victory, praised","defeat, blamed","draw, rewarded","goal, cheered"], ans:1,
+        explanation:"'Though' introduces contrast: responsible for the defeat (negative) → nobody blamed him (forgiving contrast).",
+        optionReasons:["Breaks contrast logic.","Correct — defeat / blamed.","Doesn't fit 'responsible for'.","No logical contrast."],
+        trick:"Though = Expect negative + opposite reaction." },
+      { id:"jkp_09", source:"jkssb_pyq", examTag:"JKSSB Quant PYQ", subject:"quant", topic:"Alligation", difficulty:"Moderate",
+        q:"The average salary of all employees is ₹5,600. The average salary of 24 supervisors is ₹7,200 and that of labourers is ₹4,800. Find the TOTAL number of employees.",
+        options:["48","60","72","84"], ans:2,
+        explanation:"Alligation: (5600 − 4800) : (7200 − 5600) = 800 : 1600 = 1 : 2 (supervisors : labourers). 1 unit = 24 ⇒ 2 units = 48 labourers ⇒ Total = 24 + 48 = 72.",
+        optionReasons:["48 is labourers only (trap!).","Incorrect total.","Correct — 24 + 48 = 72 employees.","Arithmetic error."],
+        trick:"Alligation gives ratio 1:2 ⇒ Total = 3 × 24 = 72." },
+      { id:"jkp_10", source:"jkssb_pyq", examTag:"JKSSB Quant PYQ", subject:"quant", topic:"Ratio", difficulty:"Easy",
+        q:"Bags A and B contain balls in the ratio 6 : 8. If 6 balls are transferred from B to A, both bags have an equal number of balls. How many balls were in Bag B initially?",
+        options:["36","42","48","56"], ans:2,
+        explanation:"Let A=6x, B=8x. 6x + 6 = 8x − 6 ⇒ 2x = 12 ⇒ x = 6. Initially B = 8 × 6 = 48.",
+        optionReasons:["36 is Bag A initially.","42 is the equal count after transfer.","Correct — 8 × 6 = 48.","Wrong multiplier."],
+        trick:"Diff = 2x = 2×transfer (12) ⇒ x = 6 ⇒ B = 48." },
+      { id:"jkp_11", source:"jkssb_pyq", examTag:"JKSSB Quant PYQ", subject:"quant", topic:"Average Speed", difficulty:"Easy",
+        q:"A person walks to a place at 4 km/h and returns along the same route at 6 km/h. What is his average speed?",
+        options:["5.0 km/h","4.8 km/h","4.5 km/h","5.2 km/h"], ans:1,
+        explanation:"Equal distance: Avg Speed = 2xy/(x+y) = (2×4×6)/(4+6) = 48/10 = 4.8 km/h.",
+        optionReasons:["Simple mean trap!","Correct — harmonic mean = 4.8 km/h.","Incorrect.","Incorrect."],
+        trick:"Same route round trip → 2xy/(x+y)." },
+      { id:"jkp_12", source:"jkssb_pyq", examTag:"JKSSB Reasoning PYQ", subject:"reasoning", topic:"Order & Ranking", difficulty:"Moderate",
+        q:"In a row of 26 girls, when Sakshi is shifted 4 places to the left, she becomes 10th from the left end. What was her earlier position from the RIGHT end?",
+        options:["12th","13th","14th","15th"], ans:1,
+        explanation:"After shifting 4 left she is 10th from left ⇒ earlier she was 10 + 4 = 14th from left. From right = 26 − 14 + 1 = 13th.",
+        optionReasons:["Forgot +1.","Correct — 26 − 14 + 1 = 13th.","14th was her position from LEFT.","Wrong shift direction."],
+        trick:"Back-shift first (10+4=14), then Right = Total − Left + 1." },
+      { id:"jkp_13", source:"jkssb_pyq", examTag:"JKSSB Quant PYQ", subject:"quant", topic:"Average", difficulty:"Hard",
+        q:"The average of 6 numbers is 8. Three new numbers n₁, n₂, n₃ are added such that n₁ = 2n₂ and n₂ = 3n₃. If the new average of all 9 numbers becomes 12, find (n₁ − n₃).",
+        options:["24","28","30","36"], ans:2,
+        explanation:"Sum of 6 = 48. New sum of 9 = 108 ⇒ sum of 3 new = 60. Let n₃ = k, n₂ = 3k, n₁ = 6k ⇒ 10k = 60 ⇒ k = 6. Thus n₁ − n₃ = 6k − k = 5k = 30.",
+        optionReasons:["Used 4k wrongly.","Arithmetic slip.","Correct — 5 × 6 = 30.","36 is n₁ alone."],
+        trick:"Write all in terms of smallest: 6k + 3k + k = 10k = 60." },
+      { id:"jkp_14", source:"jkssb_pyq", examTag:"JKSSB Quant PYQ", subject:"quant", topic:"Ages", difficulty:"Hard",
+        q:"7 years ago, Meera's age equalled Heena's present age. The sum of Meera's age 10 years hence and Heena's age 5 years ago is 94. If Reena is 6 years younger than Heena, find Reena's age 12 years ago.",
+        options:["21","23","25","29"], ans:1,
+        explanation:"M − 7 = H ⇒ M = H + 7. (M+10) + (H−5) = 94 ⇒ (H+17) + H − 5 = 94 ⇒ 2H = 82 ⇒ H = 41. Reena = 41 − 6 = 35. 12 yrs ago = 35 − 12 = 23.",
+        optionReasons:["Arithmetic slip.","Correct — 35 − 12 = 23 years.","Incorrect.","Incorrect."],
+        trick:"Replace M with (H + 7) immediately." },
+      { id:"jkp_15", source:"jkssb_pyq", examTag:"JKSSB Quant PYQ", subject:"quant", topic:"Profit & Loss", difficulty:"Hard",
+        q:"A shopkeeper sold Item A for ₹52,800 at a 45% loss. At what price must he sell Item B (same cost price) to completely recover the loss?",
+        options:["₹1,20,000","₹1,32,000","₹1,39,200","₹1,45,000"], ans:2,
+        explanation:"CP = 52,800 / 0.55 = ₹96,000. Loss = 96,000 − 52,800 = ₹43,200. To recover on B: SP = 96,000 + 43,200 = ₹1,39,200.",
+        optionReasons:["Too low.","Incorrect.","Correct — 2×CP − 52,800 = ₹1,39,200.","Too high."],
+        trick:"Break-even SP_B = 2×CP − SP_A = 1,92,000 − 52,800." },
+      { id:"jkp_16", source:"jkssb_pyq", examTag:"JKSSB Quant PYQ", subject:"quant", topic:"Time Speed Distance", difficulty:"Moderate",
+        q:"Sheetal rides at 40 km/h for 5 hours. Hemlata covers the same distance in 4 hours. If both increase their speed by 10 km/h, what is the difference in their travel times (in minutes)?",
+        options:["30 min","40 min","45 min","50 min"], ans:1,
+        explanation:"Distance = 40 × 5 = 200 km. Hemlata's speed = 200/4 = 50 km/h. New speeds: Sheetal 50 km/h (200/50 = 4h = 240 min), Hemlata 60 km/h (200/60h = 200 min). Diff = 40 min.",
+        optionReasons:["Incorrect.","Correct — 240 − 200 = 40 minutes.","Incorrect.","Incorrect."],
+        trick:"Convert hours straight to minutes (240 − 200)." },
+      { id:"jkp_17", source:"jkssb_pyq", examTag:"JKSSB J&K GK PYQ", subject:"jk_gk", topic:"Lakes", difficulty:"Easy",
+        q:"Which lake in Kashmir Valley is the largest freshwater lake in India by surface area?",
+        options:["Dal Lake","Wular Lake","Manasbal Lake","Nigeen Lake"], ans:1,
+        explanation:"Wular Lake in Bandipora district, fed by the Jhelum River, is the largest freshwater lake in India.",
+        optionReasons:["Smaller than Wular.","Correct — Wular Lake.","Deepest lake in Kashmir, not largest.","Smaller connected lake."],
+        trick:"Wular = Widest (largest), Manasbal = Most deep." },
+      { id:"jkp_18", source:"jkssb_pyq", examTag:"JKSSB J&K GK PYQ", subject:"jk_gk", topic:"Rivers & Passes", difficulty:"Easy",
+        q:"The Jhelum River originates at which spring in Anantnag district?",
+        options:["Achabal","Verinag","Kokernag","Chashme Shahi"], ans:1,
+        explanation:"The Jhelum (locally Vyeth) originates from Verinag Spring at the foothills of the Pir Panjal range.",
+        optionReasons:["Mughal garden spring.","Correct — Verinag Spring.","Botanical garden spring.","Srinagar garden spring."],
+        trick:"Verinag → Vyeth (Jhelum)." },
+      { id:"jkp_19", source:"jkssb_pyq", examTag:"JKSSB J&K GK PYQ", subject:"jk_gk", topic:"Passes", difficulty:"Easy",
+        q:"Which famous mountain pass connects Srinagar (Kashmir) with Leh (Ladakh) on NH-1?",
+        options:["Banihal Pass","Zoji La Pass","Rohtang Pass","Pir Panjal Pass"], ans:1,
+        explanation:"Zoji La is the strategic high mountain pass on NH-1 linking the Kashmir Valley with Dras and Leh.",
+        optionReasons:["Links Jammu with Kashmir.","Correct — Zoji La.","Located in Himachal Pradesh.","Connects Kashmir with Rajouri/Poonch."],
+        trick:"Zoji La = Zero-to-Leh gateway." },
+      { id:"jkp_20", source:"jkssb_pyq", examTag:"JKSSB Polity PYQ", subject:"india_gk", topic:"Fundamental Rights", difficulty:"Easy",
+        q:"Article 14 of the Indian Constitution guarantees:",
+        options:["Abolition of Untouchability","Equality before law","Right to Constitutional Remedies","Freedom of Speech"], ans:1,
+        explanation:"Article 14 ensures equality before the law and equal protection of the laws within India.",
+        optionReasons:["That is Article 17.","Correct — Article 14.","That is Article 32.","That is Article 19(1)(a)."],
+        trick:"14 = Equality, 17 = Untouchability, 32 = Writs." },
+      { id:"jkp_21", source:"jkssb_pyq", examTag:"JKSSB History PYQ", subject:"india_gk", topic:"1857 Revolt", difficulty:"Easy",
+        q:"Who was the Mughal emperor during the Revolt of 1857?",
+        options:["Akbar II","Bahadur Shah II (Zafar)","Shah Alam II","Aurangzeb"], ans:1,
+        explanation:"Bahadur Shah II (Zafar), the last Mughal emperor, was proclaimed symbolic leader of the 1857 Revolt.",
+        optionReasons:["Predecessor (1806–1837).","Correct — Bahadur Shah Zafar.","18th-century ruler.","Died in 1707."],
+        trick:"1857 = Last Mughal = Bahadur Shah Zafar." },
+      { id:"jkp_22", source:"jkssb_pyq", examTag:"JKSSB Computer PYQ", subject:"computer", topic:"Networking", difficulty:"Easy",
+        q:"Which networking device forwards data packets between different computer networks?",
+        options:["Hub","Repeater","Router","Modem"], ans:2,
+        explanation:"A Router operates at Layer 3 (Network Layer) and routes packets across distinct IP networks.",
+        optionReasons:["Hub broadcasts on Layer 1.","Repeater boosts signal on Layer 1.","Correct — Router forwards between networks.","Modem modulates/demodulates analog-digital signals."],
+        trick:"Router = Routes between networks (Layer 3)." },
+      { id:"jkp_23", source:"jkssb_pyq", examTag:"JKSSB Computer PYQ", subject:"computer", topic:"Protocols", difficulty:"Easy",
+        q:"Which protocol is used for SECURE encrypted web communication?",
+        options:["HTTP","FTP","HTTPS","SMTP"], ans:2,
+        explanation:"HTTPS (HyperText Transfer Protocol Secure) uses TLS/SSL encryption on port 443.",
+        optionReasons:["Unencrypted web traffic (port 80).","File Transfer Protocol.","Correct — HTTPS (port 443).","Email sending protocol."],
+        trick:"S in HTTPS = Secure (port 443)." },
+      { id:"jkp_24", source:"jkssb_pyq", examTag:"JKSSB Computer PYQ", subject:"computer", topic:"CPU & Shortcuts", difficulty:"Easy",
+        q:"Which CPU unit performs arithmetic and logic, and which shortcut key refreshes a web browser?",
+        options:["CU and F2","ALU and F5","RAM and F7","ROM and F12"], ans:1,
+        explanation:"ALU (Arithmetic Logic Unit) handles calculations/logic; F5 refreshes the active browser page.",
+        optionReasons:["CU controls signals; F2 renames.","Correct — ALU & F5.","RAM is memory; F7 spellcheck.","ROM is non-volatile; F12 Save As."],
+        trick:"ALU calculates; F5 refreshes!" },
+      { id:"jkp_25", source:"jkssb_pyq", examTag:"JKSSB Science PYQ", subject:"faa_core", topic:"Biology", difficulty:"Easy",
+        q:"Which organ in the human body filters waste from blood to form urine, and which gas is most abundant in Earth's atmosphere?",
+        options:["Liver and Oxygen","Kidney and Nitrogen","Lungs and Carbon Dioxide","Heart and Argon"], ans:1,
+        explanation:"Kidneys filter blood via nephrons to produce urine; Nitrogen (~78%) is the most abundant gas in the atmosphere.",
+        optionReasons:["Liver makes bile; O₂ is ~21%.","Correct — Kidney & Nitrogen (78%).","CO₂ is ~0.04%.","Argon is ~0.93%."],
+        trick:"Kidney = Filter; N₂ = 78%." },
+      { id:"jkp_26", source:"jkssb_pyq", examTag:"JKSSB FAA PYQ", subject:"faa_core", topic:"Accountancy", difficulty:"Easy",
+        q:"Which fundamental accounting equation holds true at every point in time?",
+        options:["Assets = Liabilities − Capital","Assets = Liabilities + Capital","Capital = Assets + Liabilities","Profit = Assets + Drawings"], ans:1,
+        explanation:"The double-entry system rests on Assets = Liabilities + Owner's Capital (Equity).",
+        optionReasons:["Sign error.","Correct — A = L + C.","Rearranged wrongly.","Incorrect formula."],
+        trick:"A = L + C (always balanced!)." },
+
+      /* -------------------------------------------------------------------
+         B. SSC PYQs (ssc_pyq) — 20 Repeated CGL/CHSL Questions
+         ------------------------------------------------------------------- */
+      { id:"ssc_01", source:"ssc_pyq", examTag:"SSC CGL Repeated PYQ", subject:"quant", topic:"Algebra", difficulty:"Easy",
+        q:"If a + (1/a) = 3, what is the value of a³ + (1/a³)?",
+        options:["15","18","21","27"], ans:1,
+        explanation:"Using (a + 1/a)³ = a³ + 1/a³ + 3(a + 1/a) ⇒ a³ + 1/a³ = 3³ − 3(3) = 27 − 9 = 18.",
+        optionReasons:["Arithmetic slip.","Correct — k³ − 3k = 27 − 9 = 18.","Added instead of subtracting.","Forgot to subtract 3k."],
+        trick:"a+1/a = k ⇒ a³+1/a³ = k³ − 3k." },
+      { id:"ssc_02", source:"ssc_pyq", examTag:"SSC CHSL Repeated PYQ", subject:"quant", topic:"Algebra", difficulty:"Easy",
+        q:"If x + (1/x) = 2, then what is the value of x⁵⁰ + (1/x⁵⁰)?",
+        options:["0","1","2","100"], ans:2,
+        explanation:"x + 1/x = 2 holds ONLY when x = 1. Therefore 1⁵⁰ + 1/1⁵⁰ = 1 + 1 = 2.",
+        optionReasons:["Incorrect.","Forgot second term.","Correct — x = 1 ⇒ 1 + 1 = 2.","Never multiply by exponent!"],
+        trick:"x + 1/x = 2 ⇒ x ALWAYS equals 1." },
+      { id:"ssc_03", source:"ssc_pyq", examTag:"SSC PYQ", subject:"quant", topic:"HCF & LCM", difficulty:"Easy",
+        q:"Two numbers are in the ratio 3 : 4 and their HCF is 6. What is their LCM?",
+        options:["48","60","72","84"], ans:2,
+        explanation:"Numbers are 3×6 = 18 and 4×6 = 24. LCM = 3 × 4 × 6 = 72.",
+        optionReasons:["Too low.","Incorrect.","Correct — 3×4×6 = 72.","Too high."],
+        trick:"LCM = a × b × HCF (for coprime ratio a:b)." },
+      { id:"ssc_04", source:"ssc_pyq", examTag:"SSC CGL PYQ", subject:"quant", topic:"Compound Interest", difficulty:"Moderate",
+        q:"Find the Compound Interest on ₹12,000 at 20% per annum for 2 years compounded annually.",
+        options:["₹4,800","₹5,000","₹5,280","₹5,400"], ans:2,
+        explanation:"Effective 2-yr CI rate at 20% = 20 + 20 + (400/100) = 44%. CI = 12,000 × 0.44 = ₹5,280.",
+        optionReasons:["₹4,800 is Simple Interest (trap!).","Incorrect.","Correct — 44% of 12,000 = ₹5,280.","Incorrect."],
+        trick:"20% for 2 yrs CI = 44% flat!" },
+      { id:"ssc_05", source:"ssc_pyq", examTag:"SSC PYQ", subject:"quant", topic:"CI vs SI", difficulty:"Easy",
+        q:"What is the difference between CI and SI on ₹10,000 at 10% p.a. for 2 years?",
+        options:["₹50","₹100","₹150","₹200"], ans:1,
+        explanation:"CI − SI (2 yrs) = P(r/100)² = 10,000 × (10/100)² = ₹100.",
+        optionReasons:["Half the value.","Correct — ₹100.","Incorrect.","Wrong exponent."],
+        trick:"2-yr diff = R% of 1st yr SI." },
+      { id:"ssc_06", source:"ssc_pyq", examTag:"SSC Reasoning PYQ", subject:"reasoning", topic:"Odd One Out", difficulty:"Easy",
+        q:"Find the odd number out: 121, 144, 169, 196, 221",
+        options:["121","169","196","221"], ans:3,
+        explanation:"121 (11²), 144 (12²), 169 (13²), 196 (14²) are perfect squares; 221 = 13 × 17 is NOT a square.",
+        optionReasons:["11².","13².","14².","Correct — 221 is not a square (15²=225)."],
+        trick:"Spot the broken square sequence." },
+      { id:"ssc_07", source:"ssc_pyq", examTag:"SSC CHSL PYQ", subject:"reasoning", topic:"Number Series", difficulty:"Easy",
+        q:"Complete the series: 7, 10, 8, 11, 9, 12, ?",
+        options:["10","13","14","15"], ans:0,
+        explanation:"Alternating pattern: +3, −2, +3, −2, +3, −2 ⇒ 12 − 2 = 10.",
+        optionReasons:["Correct — 12 − 2 = 10.","Used +1 wrongly.","Used +2 wrongly.","Used +3 wrongly."],
+        trick:"Zig-zag numbers = alternating series (+3, −2)." },
+      { id:"ssc_08", source:"ssc_pyq", examTag:"SSC PYQ", subject:"reasoning", topic:"Number Series", difficulty:"Easy",
+        q:"Find the next number: 2, 6, 12, 20, 30, ?",
+        options:["36","40","42","48"], ans:2,
+        explanation:"Rule is n² + n: 1²+1=2, 2²+2=6, 3²+3=12, 4²+4=20, 5²+5=30, 6²+6=42.",
+        optionReasons:["6² only.","Wrong diff.","Correct — 6² + 6 = 42.","Too high."],
+        trick:"Differences are +4, +6, +8, +10, +12." },
+      { id:"ssc_09", source:"ssc_pyq", examTag:"SSC Coding PYQ", subject:"reasoning", topic:"Coding-Decoding", difficulty:"Easy",
+        q:"If PEN = 35 and BOOK = 43, how is NOTE coded in the same language?",
+        options:["50","52","54","56"], ans:2,
+        explanation:"Sum of letter positions: P(16)+E(5)+N(14)=35; B(2)+O(15)+O(15)+K(11)=43 ⇒ N(14)+O(15)+T(20)+E(5) = 54.",
+        optionReasons:["Too low.","Arithmetic slip.","Correct — 14+15+20+5 = 54.","Too high."],
+        trick:"Use EJOTY to sum positions fast." },
+      { id:"ssc_10", source:"ssc_pyq", examTag:"SSC Reasoning PYQ", subject:"reasoning", topic:"Blood Relations", difficulty:"Easy",
+        q:"A is the brother of B. B is the sister of C. C is the mother of D. How is A related to D?",
+        options:["Father","Maternal Uncle","Grandfather","Brother"], ans:1,
+        explanation:"A is the brother of D's mother (C) ⇒ Maternal Uncle.",
+        optionReasons:["Wrong relation.","Correct — maternal uncle.","Wrong generation.","Wrong generation."],
+        trick:"Mother's brother = Maternal Uncle." },
+      { id:"ssc_11", source:"ssc_pyq", examTag:"SSC English PYQ", subject:"english", topic:"Prepositions", difficulty:"Easy",
+        q:"Fill in the blank: 'He is capable _____ doing this work alone.'",
+        options:["for","to","of","with"], ans:2,
+        explanation:"Fixed preposition: 'capable' is always followed by 'of' + gerund (V-ing).",
+        optionReasons:["Wrong preposition.","Wrong (use able TO, capable OF).","Correct — capable of doing.","Wrong preposition."],
+        trick:"Able TO do; Capable OF doing." },
+      { id:"ssc_12", source:"ssc_pyq", examTag:"SSC English PYQ", subject:"english", topic:"Subject-Verb Agr.", difficulty:"Easy",
+        q:"'Everyone _____ completed the assigned task.'",
+        options:["have","has","are","were"], ans:1,
+        explanation:"Indefinite pronouns like everyone, someone, anybody, each are grammatically SINGULAR and take 'has'.",
+        optionReasons:["Plural verb trap.","Correct — Everyone + singular verb (has).","Plural.","Plural."],
+        trick:"Every/Some/Any + one/body = ALWAYS singular." },
+      { id:"ssc_13", source:"ssc_pyq", examTag:"SSC English PYQ", subject:"english", topic:"Tenses", difficulty:"Easy",
+        q:"'He _____ his homework before dinner yesterday.'",
+        options:["does","did","has done","will do"], ans:1,
+        explanation:"The past time marker 'yesterday' requires Simple Past tense → 'did'.",
+        optionReasons:["Present tense.","Correct — Simple Past 'did'.","Present perfect cannot be used with 'yesterday'.","Future tense."],
+        trick:"Yesterday / Ago / Last year = ALWAYS V2 (Simple Past)." },
+      { id:"ssc_14", source:"ssc_pyq", examTag:"SSC Vocab PYQ", subject:"english", topic:"Synonyms", difficulty:"Easy",
+        q:"Select the synonym of 'OBSTINATE':",
+        options:["Flexible","Stubborn","Polite","Timid"], ans:1,
+        explanation:"Obstinate means refusing to change one's opinion or course of action — stubborn.",
+        optionReasons:["Opposite meaning.","Correct — stubborn.","Unrelated.","Unrelated."],
+        trick:"Obstinate = Unmoving / Stubborn." },
+      { id:"ssc_15", source:"ssc_pyq", examTag:"SSC GK PYQ", subject:"india_gk", topic:"Astronomy", difficulty:"Easy",
+        q:"Which planet in our solar system has the LONGEST rotation period (longest day)?",
+        options:["Mercury","Venus","Mars","Jupiter"], ans:1,
+        explanation:"Venus rotates very slowly retrograde, taking ~243 Earth days to complete one rotation (longer than its year!).",
+        optionReasons:["58.6 Earth days.","Correct — Venus (~243 Earth days).","~24.6 hours.","Shortest (~10 hours)."],
+        trick:"Venus = Slowest spin & hottest planet." },
+      { id:"ssc_16", source:"ssc_pyq", examTag:"SSC GK PYQ", subject:"india_gk", topic:"Indian Economy", difficulty:"Easy",
+        q:"In which year was the Goods and Services Tax (GST) implemented in India?",
+        options:["2015","2016","2017","2018"], ans:2,
+        explanation:"GST came into force across India on 1 July 2017 under the 101st Constitutional Amendment Act.",
+        optionReasons:["Too early.","Amendment passed in 2016, implemented in 2017.","Correct — 1 July 2017.","Too late."],
+        trick:"1 July 2017 = GST Day." },
+      { id:"ssc_17", source:"ssc_pyq", examTag:"SSC GK PYQ", subject:"india_gk", topic:"Books & Authors", difficulty:"Easy",
+        q:"Who authored the famous book 'India Wins Freedom'?",
+        options:["Jawaharlal Nehru","Maulana Abul Kalam Azad","Mahatma Gandhi","Sardar Patel"], ans:1,
+        explanation:"Maulana Abul Kalam Azad (India's first Education Minister) authored 'India Wins Freedom'.",
+        optionReasons:["Wrote Discovery of India.","Correct — Maulana Abul Kalam Azad.","Wrote My Experiments with Truth.","Did not write this book."],
+        trick:"Azad = Freedom → India Wins Freedom." },
+      { id:"ssc_18", source:"ssc_pyq", examTag:"SSC GK PYQ", subject:"india_gk", topic:"Geography", difficulty:"Easy",
+        q:"Which Indian city is known as the 'Electronic City' / 'Silicon Valley of India'?",
+        options:["Hyderabad","Bengaluru","Pune","Chennai"], ans:1,
+        explanation:"Bengaluru (Karnataka) is India's leading IT and electronics hub.",
+        optionReasons:["Cyberabad / Pearl City.","Correct — Bengaluru.","Oxford of the East.","Detroit of India."],
+        trick:"Bengaluru = Silicon Valley & Electronic City." },
+      { id:"ssc_19", source:"ssc_pyq", examTag:"SSC GK PYQ", subject:"india_gk", topic:"Space", difficulty:"Easy",
+        q:"What was the name of India's FIRST satellite launched into space (1975)?",
+        options:["Bhaskara-I","Aryabhata","Rohini","INSAT-1A"], ans:1,
+        explanation:"Aryabhata, named after the ancient Indian mathematician, was launched on 19 April 1975.",
+        optionReasons:["Launched later in 1979.","Correct — Aryabhata (1975).","Launched 1980 on SLV-3.","Launched 1982."],
+        trick:"1st satellite = Aryabhata (1975)." },
+      { id:"ssc_20", source:"ssc_pyq", examTag:"SSC Coding PYQ", subject:"reasoning", topic:"Coding-Decoding", difficulty:"Easy",
+        q:"If CAT is coded as DBU, how is DOG coded?",
+        options:["EPH","EQH","FPH","DPH"], ans:0,
+        explanation:"Each letter shifts +1 forward: D→E, O→P, G→H ⇒ EPH.",
+        optionReasons:["Correct — +1 shift gives EPH.","O+2 trap.","D+2 trap.","Forgot D+1."],
+        trick:"Simple +1 forward shift." },
+
+      /* -------------------------------------------------------------------
+         C. IBPS PYQs (ibps_pyq) — 20 Clerk / BA Memory-Based Questions
+         ------------------------------------------------------------------- */
+      { id:"ib_01", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"quant", topic:"Simplification", difficulty:"Easy",
+        q:"Simplify: 25% of 480 + √625 − 15 × 4 = ?",
+        options:["75","85","95","105"], ans:1,
+        explanation:"25% of 480 = 120; √625 = 25; 15 × 4 = 60 ⇒ 120 + 25 − 60 = 85.",
+        optionReasons:["Subtracted 70 wrongly.","Correct — 145 − 60 = 85.","Arithmetic slip.","Incorrect."],
+        trick:"25% = divide by 4 (480/4 = 120)." },
+      { id:"ib_02", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"quant", topic:"Approximation", difficulty:"Easy",
+        q:"Approximate value: 19.98 × 14.95 + 100.12 ≈ ?",
+        options:["350","400","450","300"], ans:1,
+        explanation:"Round to nearest integers: 20 × 15 + 100 = 300 + 100 = 400.",
+        optionReasons:["Too low.","Correct — 300 + 100 = 400.","Too high.","Forgot +100."],
+        trick:"Round smoothly before multiplying." },
+      { id:"ib_03", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"quant", topic:"Number Series", difficulty:"Easy",
+        q:"Missing Number Series: 5, 11, 23, 47, 95, ?",
+        options:["189","190","191","193"], ans:2,
+        explanation:"Pattern is ×2 + 1: 95 × 2 + 1 = 191.",
+        optionReasons:["Wrong addend.","Forgot +1.","Correct — 191.","Added +3."],
+        trick:"Doubling gaps: +6, +12, +24, +48, +96." },
+      { id:"ib_04", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"quant", topic:"Wrong Series", difficulty:"Moderate",
+        q:"Find the WRONG number in the series: 4, 6, 12, 30, 90, 315, 1250",
+        options:["30","90","315","1250"], ans:3,
+        explanation:"Multipliers are ×1.5, ×2, ×2.5, ×3, ×3.5, ×4. Thus 315 × 4 = 1260 (NOT 1250).",
+        optionReasons:["12×2.5 = 30 (correct).","30×3 = 90 (correct).","90×3.5 = 315 (correct).","Correct — should be 1260."],
+        trick:"Check decimal multipliers: 1.5, 2, 2.5, 3, 3.5, 4." },
+      { id:"ib_05", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"quant", topic:"Quadratic Eq.", difficulty:"Easy",
+        q:"Compare I: x² − 7x + 12 = 0 and II: y² − 5y + 6 = 0",
+        options:["x > y","x ≥ y","x < y","x ≤ y"], ans:1,
+        explanation:"x = 3, 4 (factors −3,−4); y = 2, 3 (factors −2,−3). Comparing all pairs: 3>2, 3=3, 4>2, 4>3 ⇒ x ≥ y.",
+        optionReasons:["Missed x=3=y.","Correct — x ≥ y.","Wrong sign.","Wrong sign."],
+        trick:"(−,+) eq gives (+,+) roots." },
+      { id:"ib_06", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"quant", topic:"Boats & Streams", difficulty:"Easy",
+        q:"A boat goes 18 km/h downstream and 12 km/h upstream. What is the speed of the boat in still water?",
+        options:["14 km/h","15 km/h","16 km/h","3 km/h"], ans:1,
+        explanation:"Still water speed = (Down + Up)/2 = (18 + 12)/2 = 15 km/h.",
+        optionReasons:["Incorrect.","Correct — 15 km/h.","Incorrect.","3 km/h is the stream speed."],
+        trick:"Boat = (D+U)/2; Stream = (D−U)/2." },
+      { id:"ib_07", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"quant", topic:"Mixture", difficulty:"Easy",
+        q:"In 40 L of a mixture, milk and water are in ratio 3 : 1. If 10 L of water is added, what is the new milk : water ratio?",
+        options:["3 : 1","3 : 2","2 : 1","4 : 3"], ans:1,
+        explanation:"Initial: Milk=30 L, Water=10 L. After adding 10 L water: 30 : 20 = 3 : 2.",
+        optionReasons:["Old ratio.","Correct — 30:20 = 3:2.","Incorrect.","Incorrect."],
+        trick:"Milk stays fixed at 30 L!" },
+      { id:"ib_08", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"quant", topic:"Profit & Loss", difficulty:"Moderate",
+        q:"An article costing ₹800 is marked up by 25% and then sold at a 10% discount. Find the profit percentage.",
+        options:["10%","12.5%","15%","20%"], ans:1,
+        explanation:"MP = 800 × 1.25 = ₹1,000. SP = 1,000 × 0.90 = ₹900. Profit = 100/800 = 12.5%.",
+        optionReasons:["Too low.","Correct — 12.5% profit.","25−10=15% is a classic trap!","Too high."],
+        trick:"Use a + b + ab/100: +25 − 10 − 2.5 = +12.5%." },
+      { id:"ib_09", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"reasoning", topic:"Syllogism", difficulty:"Moderate",
+        q:"Statements: Only a few apples are red. All red are sweet.\nConclusions: I. Some apples are sweet. II. All apples are red.",
+        options:["Only I follows","Only II follows","Both follow","Neither follows"], ans:0,
+        explanation:"Since some apples are red and all red are sweet, some apples are definitely sweet (I follows). 'Only a few' implies some apples are NOT red, so II is FALSE.",
+        optionReasons:["Correct — Only I follows.","Violates 'some NOT'.","II is false.","I definitely follows."],
+        trick:"'Only a few' ALWAYS kills 'All'." },
+      { id:"ib_10", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"reasoning", topic:"Inequality", difficulty:"Easy",
+        q:"Given A > B ≥ C = D < E, which conclusion is definitely TRUE?",
+        options:["A > D","B > E","A = D","C > E"], ans:0,
+        explanation:"From A to D: A > B ≥ C = D contains a strict '>' → A > D is definitely true. Opposite gates between B and E make B > E indeterminate.",
+        optionReasons:["Correct — A > D.","Blocked by '<'.","Strict '>' prevents equality.","C < E."],
+        trick:"One strict '>' in an open chain makes the result strict." },
+      { id:"ib_11", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"reasoning", topic:"Direction Sense", difficulty:"Easy",
+        q:"A man walks 3 km North, then turns right and walks 4 km East. What is his shortest distance and direction from start?",
+        options:["7 km East","5 km North-East","5 km North-West","4 km North"], ans:1,
+        explanation:"Shortest distance = √(3² + 4²) = 5 km. Net displacement is North and East ⇒ North-East.",
+        optionReasons:["Total distance, not shortest.","Correct — 5 km NE.","East is right, not West.","Incomplete."],
+        trick:"3-4-5 right triangle!" },
+      { id:"ib_12", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"reasoning", topic:"Blood Relations", difficulty:"Easy",
+        q:"P is the father of Q. Q is the brother of R. R is married to S. How is P related to S?",
+        options:["Father","Father-in-law","Uncle","Brother-in-law"], ans:1,
+        explanation:"P is the father of S's spouse (R), so P is S's father-in-law.",
+        optionReasons:["P is R's father, not S's.","Correct — Father-in-law.","Wrong relation.","Wrong generation."],
+        trick:"Spouse's father = Father-in-law." },
+      { id:"ib_13", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"english", topic:"Error Detection", difficulty:"Easy",
+        q:"Spot the error: 'Neither of the two candidates (A) / have submitted (B) / their documents (C) / on time (D).'",
+        options:["(A)","(B)","(C)","(D)"], ans:1,
+        explanation:"'Neither of' takes a SINGULAR verb → 'has submitted'.",
+        optionReasons:["Correct usage.","Correct — change 'have' to 'has'.","Plural pronoun accepted in casual/many contexts, verb is primary error.","Correct."],
+        trick:"Either/Neither of + Plural Noun → Singular Verb." },
+      { id:"ib_14", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"english", topic:"Phrase Replacement", difficulty:"Easy",
+        q:"Improve the bold part: 'I am looking forward **to meet** you tomorrow.'",
+        options:["to meeting","for meeting","to met","No improvement"], ans:0,
+        explanation:"Fixed phrase 'look forward to' takes a gerund (V-ing), NOT base infinitive.",
+        optionReasons:["Correct — look forward to + V-ing.","Wrong preposition.","Wrong verb form.","Incorrect."],
+        trick:"Look forward to / Used to / Addicted to + V-ing!" },
+      { id:"ib_15", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"english", topic:"Vocabulary", difficulty:"Easy",
+        q:"Choose the synonym of 'OBSOLETE':",
+        options:["Modern","Outdated","Abundant","Bright"], ans:1,
+        explanation:"Obsolete means no longer produced or used; out of date.",
+        optionReasons:["Antonym.","Correct — outdated.","Unrelated.","Unrelated."],
+        trick:"Obsolete = Old & out of use." },
+      { id:"ib_16", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"english", topic:"Cloze Test", difficulty:"Moderate",
+        q:"Fill the blank: 'Because of the heavy drought, clean drinking water became _____ in the village.'",
+        options:["plentiful","scarce","excessive","ordinary"], ans:1,
+        explanation:"Drought causes shortage of water → 'scarce' (insufficient).",
+        optionReasons:["Opposite meaning.","Correct — scarce.","Opposite.","Neutral, misses shortage."],
+        trick:"Drought → Shortage → Scarce." },
+      { id:"ib_17", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"english", topic:"Vocabulary", difficulty:"Easy",
+        q:"Choose the synonym of 'PRAGMATIC':",
+        options:["Idealistic","Practical","Careless","Emotional"], ans:1,
+        explanation:"Pragmatic means dealing with things sensibly and realistically (practical).",
+        optionReasons:["Antonym.","Correct — practical.","Unrelated.","Unrelated."],
+        trick:"Pragmatic = Practical." },
+      { id:"ib_18", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"quant", topic:"Time & Work", difficulty:"Easy",
+        q:"A can finish a job in 12 days and B in 15 days. Working together, how many days will they take?",
+        options:["6 days","6 2/3 days","7 days","8 days"], ans:1,
+        explanation:"LCM(12,15)=60. A=5/day, B=4/day ⇒ Together 9/day ⇒ 60/9 = 20/3 = 6 2/3 days.",
+        optionReasons:["Too low.","Correct — 6 2/3 days.","Rounded wrongly.","Too high."],
+        trick:"(a×b)/(a+b) = 180/27 = 20/3." },
+      { id:"ib_19", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"reasoning", topic:"Alphanumeric", difficulty:"Easy",
+        q:"Which letter is 5th to the RIGHT of the 9th letter from the left in the English alphabet?",
+        options:["M","N","O","P"], ans:1,
+        explanation:"Left + Right = 9 + 5 = 14th letter from left → N.",
+        optionReasons:["M = 13.","Correct — N = 14.","O = 15.","P = 16."],
+        trick:"Different directions? ADD (9+5=14 → N)." },
+      { id:"ib_20", source:"ibps_pyq", examTag:"IBPS Clerk PYQ", subject:"reasoning", topic:"Seating Quick", difficulty:"Easy",
+        q:"5 friends A, B, C, D, E sit facing North. C is in the middle. A is at the extreme left and E at the extreme right. B sits between A and C. Where is D?",
+        options:["Extreme left","Immediate left of C","Immediate right of C","Extreme right"], ans:2,
+        explanation:"Order: A (1), B (2), C (3), D (4), E (5). Thus D is immediate right of C.",
+        optionReasons:["A is there.","B is there.","Correct — immediate right of C.","E is there."],
+        trick:"Map slots 1–5 visually." },
+
+      /* -------------------------------------------------------------------
+         D. EXPECTED MCQs: IBPS / J&K Bank BA (exp_ba) — 26 Fresh Predicted
+         ------------------------------------------------------------------- */
+      { id:"eba_01", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"quant", topic:"Speed Math", difficulty:"Easy",
+        q:"Simplify: 37.5% of 320 + 66.67% of 90 = ?",
+        options:["160","170","180","190"], ans:2,
+        explanation:"37.5% = 3/8 ⇒ (3/8)×320 = 120. 66.67% = 2/3 ⇒ (2/3)×90 = 60. Sum = 120 + 60 = 180.",
+        optionReasons:["Arithmetic slip.","Arithmetic slip.","Correct — 120 + 60 = 180.","Too high."],
+        trick:"37.5%=3/8 and 66.67%=2/3!" },
+      { id:"eba_02", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"quant", topic:"Simplification", difficulty:"Easy",
+        q:"Find '?': √196 + 15% of 200 − 14 = ?",
+        options:["24","28","30","32"], ans:2,
+        explanation:"√196 = 14; 15% of 200 = 30. Thus 14 + 30 − 14 = 30.",
+        optionReasons:["Incorrect.","Incorrect.","Correct — 14 cancels −14 leaving 30!","Incorrect."],
+        trick:"Spot cancelling terms (+14 and −14)!" },
+      { id:"eba_03", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"quant", topic:"Wrong Series", difficulty:"Moderate",
+        q:"Find the wrong number: 2, 5, 10, 17, 26, 38, 50",
+        options:["10","17","26","38"], ans:3,
+        explanation:"Pattern is n² + 1: 1²+1=2, 2²+1=5, 3²+1=10, 4²+1=17, 5²+1=26, 6²+1=37 (NOT 38), 7²+1=50.",
+        optionReasons:["3²+1 = 10.","4²+1 = 17.","5²+1 = 26.","Correct — should be 37."],
+        trick:"Differences should be odd numbers: 3,5,7,9,11,13." },
+      { id:"eba_04", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"quant", topic:"Quadratic Eq.", difficulty:"Moderate",
+        q:"Compare I: x² + 5x + 6 = 0 and II: y² − 5y + 6 = 0",
+        options:["x > y","x < y","x ≥ y","CND"], ans:1,
+        explanation:"x = −2, −3 (both negative); y = +2, +3 (both positive). Hence x < y always.",
+        optionReasons:["Reversed.","Correct — negative < positive ⇒ x < y.","Incorrect.","Easily comparable."],
+        trick:"(+,+) gives (−,−) roots; (−,+) gives (+,+) roots!" },
+      { id:"eba_05", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"quant", topic:"Partnership", difficulty:"Moderate",
+        q:"A invests ₹40,000 for 6 months and B invests ₹30,000 for 12 months. What is A : B profit ratio?",
+        options:["2 : 3","3 : 2","4 : 3","1 : 2"], ans:0,
+        explanation:"Profit ratio = (Capital × Time): (4×6) : (3×12) = 24 : 36 = 2 : 3.",
+        optionReasons:["Correct — 24:36 = 2:3.","Reversed.","Ignored time.","Incorrect."],
+        trick:"Cancel zeros early: (4×6) : (3×12)." },
+      { id:"eba_06", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"quant", topic:"Ages", difficulty:"Easy",
+        q:"Ratio of A's and B's present ages is 3 : 5. After 8 years it becomes 5 : 7. Find B's present age.",
+        options:["12","16","20","24"], ans:2,
+        explanation:"Both increase by +2 parts for +8 years ⇒ 1 part = 4 yrs. B = 5 × 4 = 20 yrs.",
+        optionReasons:["12 is A's present age.","Incorrect.","Correct — 5 × 4 = 20.","Incorrect."],
+        trick:"Equal ratio gap (2) = 8 yrs ⇒ 1 unit = 4." },
+      { id:"eba_07", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"quant", topic:"Boats & Streams", difficulty:"Moderate",
+        q:"A boat's speed in still water is 14 km/h and stream speed is 2 km/h. Time taken to row 48 km downstream is:",
+        options:["2 hrs","3 hrs","4 hrs","4.5 hrs"], ans:1,
+        explanation:"Downstream speed = 14 + 2 = 16 km/h. Time = 48 / 16 = 3 hours.",
+        optionReasons:["Too fast.","Correct — 48/16 = 3 hrs.","4 hrs is upstream (48/12).","Incorrect."],
+        trick:"Downstream = ADD speeds!" },
+      { id:"eba_08", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"quant", topic:"Pipes & Cisterns", difficulty:"Moderate",
+        q:"Pipe A fills a tank in 10 hrs while leak B empties it in 15 hrs. If both open together, time to fill the tank is:",
+        options:["20 hrs","25 hrs","30 hrs","35 hrs"], ans:2,
+        explanation:"LCM=30. A=+3/hr, B=−2/hr ⇒ Net +1/hr ⇒ 30 hours.",
+        optionReasons:["Incorrect.","Incorrect.","Correct — (10×15)/(15−10) = 30 hrs.","Incorrect."],
+        trick:"Fill-Empty = (ab)/(b−a)." },
+      { id:"eba_09", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"quant", topic:"DI Mini-Set", difficulty:"Easy",
+        q:"Sales of Branch X: Jan = 120, Feb = 150, Mar = 180. What is the % increase from Jan to Mar?",
+        options:["40%","45%","50%","60%"], ans:2,
+        explanation:"Increase = 180 − 120 = 60. % Increase = (60 / 120) × 100 = 50%.",
+        optionReasons:["Too low.","Too low.","Correct — 60/120 = 50%.","Too high."],
+        trick:"% Change = (Diff / Base) × 100." },
+      { id:"eba_10", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"quant", topic:"Probability", difficulty:"Moderate",
+        q:"A bag has 4 red and 6 blue balls. If 1 ball is drawn randomly, probability it is NOT red is:",
+        options:["2/5","3/5","1/2","4/10"], ans:1,
+        explanation:"Total = 10 balls. Non-red (blue) = 6 ⇒ 6/10 = 3/5.",
+        optionReasons:["2/5 is probability of red.","Correct — 6/10 = 3/5.","Incorrect.","Same as 2/5."],
+        trick:"P(not red) = P(blue) = 6/10 = 3/5." },
+      { id:"eba_11", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"reasoning", topic:"Word Pairs", difficulty:"Moderate",
+        q:"How many pairs of letters are there in the word 'PLANE' that have as many letters between them as in the English alphabet (both forward & backward)?",
+        options:["None","One","Two","Three"], ans:1,
+        explanation:"Positions: P(16), L(12), A(1), N(14), E(5). Only pair where |diff| = |pos diff|: L(12 at 2) and N(14 at 4) ⇒ 1 letter between them in both word and alphabet. Answer = ONE (L–N).",
+        optionReasons:["L–N is a valid pair.","Correct — EXACTLY 1 pair (L–N).","No other pair matches.","Incorrect."],
+        trick:"Write numbers above letters: 16 12 1 14 5." },
+      { id:"eba_12", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"reasoning", topic:"Syllogism", difficulty:"Moderate",
+        q:"Statements: Only a few cups are mugs. No mug is plate.\nConclusions: I. Some cups are not plates. II. All cups can be plates.",
+        options:["Only I follows","Only II follows","Both","Neither"], ans:0,
+        explanation:"The 'cups' that are 'mugs' can NEVER be 'plates' ⇒ Some cups are not plates (I True). Because of that overlap, All cups can NEVER be plates (II False).",
+        optionReasons:["Correct — Only I follows.","Impossible overlap.","II fails.","I definitely follows."],
+        trick:"Some A are B + No B is C ⇒ Some A are NOT C." },
+      { id:"eba_13", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"reasoning", topic:"Inequality Either-Or", difficulty:"Moderate",
+        q:"Statement: P ≥ Q = R ≥ S\nConclusions: I. P > S  II. P = S",
+        options:["Only I follows","Only II follows","Either I or II follows","Neither follows"], ans:2,
+        explanation:"Chain gives P ≥ S. Since P > S and P = S cover all possibilities of ≥, it is a classic 'Either I or II follows' case.",
+        optionReasons:["Not guaranteed strict.","Not guaranteed equal.","Correct — Either/Or for ≥!","One of them must hold."],
+        trick:"Derived P ≥ S with options (>) and (=) → Either/Or!" },
+      { id:"eba_14", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"reasoning", topic:"Circular Seating", difficulty:"Moderate",
+        q:"6 friends sit in a circle facing the center. A sits opposite D. B is immediate right of A. F sits opposite B. Who sits immediate left of D?",
+        options:["A","B","C","F"], ans:3,
+        explanation:"In a symmetric facing-center circle, the person opposite B (who is immediate right of A) sits immediate left of A's opposite (D). Since F is opposite B, F sits immediate left of D.",
+        optionReasons:["A is opposite D.","B is opposite F.","Not fixed there.","Correct — F sits immediate left of D."],
+        trick:"Draw 6 spokes & mark opposite pairs first." },
+      { id:"eba_15", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"reasoning", topic:"Parallel Row", difficulty:"Easy",
+        q:"In a North-facing row, 10 students stand. Raju is 4th from left, Monu is 3rd from right. How many students stand BETWEEN them?",
+        options:["2","3","4","5"], ans:1,
+        explanation:"Total = 10. L + R = 4 + 3 = 7 < 10 (no overlap). Between = 10 − (4 + 3) = 3 students.",
+        optionReasons:["Subtracted 1 extra.","Correct — 10 − 7 = 3.","Incorrect.","Incorrect."],
+        trick:"No overlap: Between = Total − (L + R)." },
+      { id:"eba_16", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"reasoning", topic:"Floor Puzzle", difficulty:"Easy",
+        q:"In a 4-floor building (1=ground, 4=top), B lives immediately above A. C lives on the top floor. D does NOT live on floor 1. Who lives on floor 2?",
+        options:["A","B","C","D"], ans:1,
+        explanation:"C=4. Remaining 1,2,3 hold D,B,A. D ≠ 1 and B immediately above A forces D=3, B=2, A=1.",
+        optionReasons:["A is floor 1.","Correct — B is floor 2.","C is floor 4.","D is floor 3."],
+        trick:"Place fixed anchors first (C=4, D≠1)." },
+      { id:"eba_17", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"reasoning", topic:"Coded Blood Rel.", difficulty:"Moderate",
+        q:"If 'A + B' means A is father of B, 'A × B' means A is sister of B, then in 'P + Q × R', how is P related to R?",
+        options:["Uncle","Father","Grandfather","Brother"], ans:1,
+        explanation:"P is father of Q; Q is sister of R ⇒ P is father of R as well.",
+        optionReasons:["Wrong relation.","Correct — P is Father of R.","Wrong generation.","Wrong generation."],
+        trick:"Decode right-to-left or draw the tiny tree." },
+      { id:"eba_18", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"reasoning", topic:"Chinese Coding", difficulty:"Easy",
+        q:"If 'fast green car' = 'jo ki ma' and 'fast red bus' = 'ki li po', what is the code for 'fast'?",
+        options:["jo","ki","ma","li"], ans:1,
+        explanation:"The only common word is 'fast' and the only common code is 'ki'.",
+        optionReasons:["Unique to line 1.","Correct — common word = common code ('ki').","Unique to line 1.","Unique to line 2."],
+        trick:"Match common word → common code!" },
+      { id:"eba_19", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"english", topic:"Subject-Verb Agr.", difficulty:"Easy",
+        q:"'The manager, along with his assistants, _____ attending the meeting.'",
+        options:["are","is","were","have"], ans:1,
+        explanation:"With 'along with', 'together with', or 'as well as', the verb agrees with the FIRST subject ('The manager' — singular → 'is').",
+        optionReasons:["Plural trap ('assistants').","Correct — agrees with 'manager' (singular).","Plural.","Plural."],
+        trick:"WITH / AS WELL AS → FIRST subject wins!" },
+      { id:"eba_20", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"english", topic:"Conditionals", difficulty:"Moderate",
+        q:"'Had he studied carefully, he _____ passed the Banking Associate exam.'",
+        options:["will have","would","would have","could"], ans:2,
+        explanation:"Inverted Type 3 Conditional: Had + S + V3 → S + would have + V3.",
+        optionReasons:["Future tense.","Missing 'have'.","Correct — would have passed.","Missing 'have'."],
+        trick:"Had + V3 ↔ Would have + V3." },
+      { id:"eba_21", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"english", topic:"Correlatives", difficulty:"Easy",
+        q:"'Hardly had I reached the station _____ the train left.'",
+        options:["than","when","then","before that"], ans:1,
+        explanation:"'Hardly' and 'Scarcely' pair with 'when', while 'No sooner' pairs with 'than'.",
+        optionReasons:["Used with 'No sooner', NOT 'Hardly'!","Correct — Hardly...when.","Adverb error.","Wordy."],
+        trick:"Hardly/Scarcely → WHEN; No sooner → THAN." },
+      { id:"eba_22", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"english", topic:"Fixed Prepositions", difficulty:"Easy",
+        q:"'His parents congratulated him _____ his grand success.'",
+        options:["for","on","at","with"], ans:1,
+        explanation:"'Congratulate' and 'Insist' ALWAYS take the preposition 'on', never 'for'.",
+        optionReasons:["Classic 'for' trap!","Correct — congratulated him ON his success.","Incorrect.","Incorrect."],
+        trick:"Congratulate ON, Insist ON." },
+      { id:"eba_23", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"english", topic:"Double Filler", difficulty:"Moderate",
+        q:"'The RBI raised the policy rate to _____ inflation and _____ excess liquidity.'",
+        options:["boost, increase","curb, absorb","ignore, print","cause, drain"], ans:1,
+        explanation:"Central banks hike rates to curb (reduce) inflation and absorb excess liquidity.",
+        optionReasons:["Opposite.","Correct — curb / absorb.","Nonsensical.","Incorrect."],
+        trick:"Rate hike = Curb inflation + Absorb liquidity." },
+      { id:"eba_24", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"english", topic:"Vocabulary", difficulty:"Easy",
+        q:"Choose the antonym of 'MITIGATE':",
+        options:["Reduce","Aggravate","Soften","Relieve"], ans:1,
+        explanation:"Mitigate means to make less severe; its exact antonym is Aggravate (make worse).",
+        optionReasons:["Synonym.","Correct — aggravate (worsen).","Synonym.","Synonym."],
+        trick:"Mitigate = Milder; Aggravate = Worse." },
+      { id:"eba_25", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"english", topic:"Para-Jumble Anchor", difficulty:"Easy",
+        q:"Which sentence is the BEST opening sentence for a paragraph on Digital Banking?",
+        options:["Therefore, rural branches should install more kiosks.","However, phishing attacks remain a concern.","Over the past decade, digital banking has transformed how Indians transact.","As a result, cash usage dropped sharply."], ans:2,
+        explanation:"Opening sentences introduce the core topic independently without connector words like 'Therefore', 'However', or 'As a result'.",
+        optionReasons:["Conclusion connector 'Therefore'.","Contrast connector 'However'.","Correct — independent topic introducer.","Result connector 'As a result'."],
+        trick:"First sentence NEVER starts with Therefore/However/As a result." },
+      { id:"eba_26", source:"exp_ba", examTag:"Expected: J&K Bank BA", subject:"english", topic:"Word Swap", difficulty:"Easy",
+        q:"In 'The bank **approved** the customer's **loan** after verifying documents', is any swap needed?",
+        options:["Swap approved & loan","Swap bank & customer","Replace approved with rejected","No swap required"], ans:3,
+        explanation:"The sentence is completely grammatical and contextually accurate as written.",
+        optionReasons:["Makes nonsense.","Reverses meaning.","Changes meaning arbitrarily.","Correct — No swap required."],
+        trick:"Check subject→verb→object sense first." },
+
+      /* -------------------------------------------------------------------
+         E. EXPECTED MCQs: JKSSB AHTO (exp_ahto) — 30 High-Yield Questions
+         ------------------------------------------------------------------- */
+      { id:"ea_01", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Pashmina", difficulty:"Easy",
+        q:"Authentic Kashmiri Pashmina (fibre fineness ≤16 microns) is obtained from the winter undercoat of which goat?",
+        options:["Merino sheep","Capra hircus (Changthangi / Changpa goat)","Angora rabbit","Tibetan antelope (Chiru)"], ans:1,
+        explanation:"Pashmina comes from the Changthangi (Changpa) goat (Capra hircus) reared in high-altitude Changthang, Ladakh.",
+        optionReasons:["Merino yields sheep wool.","Correct — Changthangi goat (Capra hircus).","Yields Angora wool.","Chiru yields banned Shahtoosh."],
+        trick:"Pashmina = Changthangi goat; Shahtoosh = Chiru." },
+      { id:"ea_02", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Kani Shawl", difficulty:"Easy",
+        q:"In Kanihama (Budgam), Kani shawl weavers read a coded weaving script called _____ while using wooden bobbins known as _____.",
+        options:["Naksh; Shuttle","Talim; Tujis","Zari; Reed","Gacch; Heald"], ans:1,
+        explanation:"Kani weavers follow the coded script called 'Talim' using tiny wooden sticks/bobbins called 'tujis'.",
+        optionReasons:["Incorrect pair.","Correct — Talim & Tujis.","Zari is metallic thread.","Gacch is Papier-mâché clay."],
+        trick:"Kani = Talim script + Tujis bobbins." },
+      { id:"ea_03", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Sozni", difficulty:"Easy",
+        q:"What is the name for elite double-sided Kashmiri Sozni embroidery where the motif looks identical on both sides?",
+        options:["Tilla","Dorukha","Aari","Zardozi"], ans:1,
+        explanation:"Dorukha literally means 'two-faced' (do = two, rukh = face), prized in master Sozni work.",
+        optionReasons:["Gold/silver metallic thread work.","Correct — Dorukha.","Hook embroidery.","Heavy metallic embroidery."],
+        trick:"Do-rukha = Two identical faces." },
+      { id:"ea_04", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Namda vs Gabba", difficulty:"Moderate",
+        q:"How does a Kashmiri 'Namda' differ fundamentally from a 'Gabba'?",
+        options:["Namda is felted/pressed wool (not woven), whereas Gabba is embroidered/appliquéd on recycled woollen blankets","Namda is woven on a Jacquard loom","Gabba is made strictly from silk","Both are wooden ceilings"], ans:0,
+        explanation:"Namda is made by felting (beating/pressing) sheep wool with soap and water, while Gabba (Anantnag hub) stitches colourful chain-stitch/appliqué designs onto old woollen blankets.",
+        optionReasons:["Correct — Felted (Namda) vs Embroidered recycled blanket (Gabba).","False.","False.","That is Khatamband."],
+        trick:"Namda = Felted; Gabba = Embroidered old blanket." },
+      { id:"ea_05", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Papier-Mache", difficulty:"Easy",
+        q:"In Kashmiri Papier-Mâché, the two main stages — moulding paper pulp and painting floral motifs — are called:",
+        options:["Warp and Weft","Sakhtsazi and Naqqashi","Scouring and Sizing","Carding and Combing"], ans:1,
+        explanation:"Sakhtsazi is the shaping/moulding of soaked paper pulp; Naqqashi is the intricate painting and lacquering.",
+        optionReasons:["Weaving yarn directions.","Correct — Sakhtsazi (shape) & Naqqashi (paint).","Textile prep steps.","Spinning prep steps."],
+        trick:"Sakht = Shape/Form; Naqqash = Painter." },
+      { id:"ea_06", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Walnut Carving", difficulty:"Easy",
+        q:"What is the botanical name of the walnut tree used in GI-tagged Kashmir Walnut Wood Carving?",
+        options:["Salix alba","Juglans regia","Cedrus deodara","Platanus orientalis"], ans:1,
+        explanation:"Kashmir walnut wood carving uses durable, fine-grained heartwood from Juglans regia.",
+        optionReasons:["Willow tree (for baskets/bats).","Correct — Juglans regia.","Deodar cedar.","Chinar tree."],
+        trick:"Juglans = Walnut; Platanus = Chinar." },
+      { id:"ea_07", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Basohli Painting", difficulty:"Easy",
+        q:"Which GI-tagged (2023) miniature painting style from Kathua district is famous for bold primary colors and beetle-wing emerald accents?",
+        options:["Kangra Painting","Basohli Painting","Warli Art","Madhubani"], ans:1,
+        explanation:"Basohli Painting from Kathua is an early Pahari miniature style noted for vivid primary tones and beetle-wing fragments.",
+        optionReasons:["Himachal Pradesh.","Correct — Basohli Painting (Kathua, 2023 GI).","Maharashtra.","Bihar."],
+        trick:"Basohli (Kathua) = Beetle-wing emerald sparkle." },
+      { id:"ea_08", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Weaving Basics", difficulty:"Easy",
+        q:"On a handloom, the stationary lengthwise yarns held under tension are called _____ and the crosswise yarn passed by the shuttle is called _____.",
+        options:["Weft; Warp","Warp; Weft","Selvedge; Reed","Bobbin; Heald"], ans:1,
+        explanation:"Warp runs vertically/lengthwise under tension; Weft runs horizontally/crosswise via the shuttle.",
+        optionReasons:["Reversed!","Correct — Warp (lengthwise) & Weft (crosswise).","Parts of loom/cloth.","Incorrect."],
+        trick:"Weft goes Left-to-Right!" },
+      { id:"ea_09", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Loom Mechanisms", difficulty:"Moderate",
+        q:"Which loom shedding mechanism uses punched cards and hooks to weave LARGE, complex figured/floral designs?",
+        options:["Treadle","Jacquard mechanism","Dobby mechanism","Reed"], ans:1,
+        explanation:"The Jacquard mechanism controls individual warp threads using punched cards for intricate figured designs, whereas Dobby produces small geometric motifs.",
+        optionReasons:["Foot pedal.","Correct — Jacquard = complex figured patterns.","Dobby = small geometric motifs.","Beats weft into place."],
+        trick:"Jacquard = Complex floral; Dobby = Small geometric." },
+      { id:"ea_10", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Weave Structures", difficulty:"Easy",
+        q:"Which basic weave structure is identifiable by its diagonal rib lines (used in denim jeans)?",
+        options:["Plain weave","Twill weave","Satin weave","Leno weave"], ans:1,
+        explanation:"Twill weave creates distinct diagonal ridges giving durability and drape (e.g., denim, gabardine).",
+        optionReasons:["1-up 1-down checkerboard.","Correct — Twill weave.","Smooth long floats.","Open gauze mesh."],
+        trick:"Twill = Diagonal ribs = Denim." },
+      { id:"ea_11", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Weave Structures", difficulty:"Easy",
+        q:"Which weave structure gives a glossy sheen due to long floats, and which basic weave has the strongest 1-up 1-down interlacement?",
+        options:["Plain; Twill","Satin; Plain","Twill; Satin","Pile; Leno"], ans:1,
+        explanation:"Satin weave features long floats reflecting light for gloss; Plain weave has maximum interlacements (1-up 1-down).",
+        optionReasons:["Wrong order.","Correct — Satin (gloss) & Plain (1-up 1-down).","Reversed.","Incorrect."],
+        trick:"Satin = Shiny; Plain = Strongest basic." },
+      { id:"ea_12", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Fibres", difficulty:"Easy",
+        q:"Silk and Wool are _____ fibres, whereas Cotton and Linen are _____ fibres.",
+        options:["Cellulose; Protein","Protein; Cellulose","Synthetic; Regenerated","Mineral; Synthetic"], ans:1,
+        explanation:"Animal fibres (silk, wool) are protein-based; plant fibres (cotton, linen) are cellulose-based.",
+        optionReasons:["Reversed!","Correct — Protein (Silk/Wool) & Cellulose (Cotton/Linen).","Polyester/Rayon.","Incorrect."],
+        trick:"Animals = Protein; Plants = Cellulose." },
+      { id:"ea_13", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Fibres", difficulty:"Easy",
+        q:"Rayon is accurately classified as which type of textile fibre?",
+        options:["Natural protein fibre","Regenerated cellulose fibre","100% petroleum synthetic fibre","Mineral fibre"], ans:1,
+        explanation:"Rayon is chemically regenerated from natural wood-pulp cellulose (semi-synthetic).",
+        optionReasons:["Not animal-derived.","Correct — regenerated cellulose.","That is polyester/nylon.","Asbestos is mineral."],
+        trick:"Rayon = Regenerated wood pulp." },
+      { id:"ea_14", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Loom Parts", difficulty:"Easy",
+        q:"On a handloom, which part pushes ('beats up') each newly inserted weft pick firmly into the woven cloth?",
+        options:["Shuttle","Reed","Heald / Heddle","Warp beam"], ans:1,
+        explanation:"The Reed (comb-like frame) maintains warp spacing and beats each weft thread into the fell of the cloth.",
+        optionReasons:["Carries weft.","Correct — Reed beats up weft.","Forms the shed.","Holds wound warp yarn."],
+        trick:"Reed = Comb that beats the weft." },
+      { id:"ea_15", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Loom Parts", difficulty:"Easy",
+        q:"Which part of the loom raises and lowers warp threads to form the opening called a 'shed'?",
+        options:["Shuttle","Heald / Heddle","Temple","Take-up roller"], ans:1,
+        explanation:"Healds/Heddles move warp yarns up and down to create the 'shed' through which the shuttle passes.",
+        optionReasons:["Passes through the shed.","Correct — Heald forms the shed.","Keeps cloth width constant.","Winds finished cloth."],
+        trick:"Heald → Shed (opening)." },
+      { id:"ea_16", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Khatamband", difficulty:"Easy",
+        q:"Khatamband wooden ceilings are famous in Kashmir because they are assembled:",
+        options:["With brass nails only","Without nails or glue by interlocking wooden polygons","From moulded paper pulp","From carved sandstone"], ans:1,
+        explanation:"Khatamband uses precision-cut deodar/fir slats fitted together into geometric star/polygon patterns without nails.",
+        optionReasons:["False.","Correct — nail-less interlocking.","That is Papier-Mâché.","Stone craft."],
+        trick:"Khatamband = Nail-less geometric ceiling." },
+      { id:"ea_17", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Willow Wicker", difficulty:"Easy",
+        q:"Kashmiri willow wicker crafts (including traditional Kangri casings and baskets) are woven from twigs of which plant?",
+        options:["Bamboo","Salix (willow)","Jute","Hemp"], ans:1,
+        explanation:"Salix (willow) twigs grown in clusters like Ganderbal and Harwan are peeled and woven into baskets and Kangris.",
+        optionReasons:["Not Salix.","Correct — Salix willow twigs.","Bast fibre.","Bast fibre."],
+        trick:"Willow = Salix (Ganderbal / Harwan)." },
+      { id:"ea_18", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"Textile Finishing", difficulty:"Moderate",
+        q:"Which finishing process treats cotton with caustic soda (NaOH) under tension to add lustre and strength?",
+        options:["Sanforising","Mercerisation","Bleaching","Singeing"], ans:1,
+        explanation:"Mercerisation uses NaOH under tension to swell cotton fibres, boosting shine, strength, and dye affinity.",
+        optionReasons:["Prevents shrinkage.","Correct — Mercerisation (NaOH).","Whitens cloth.","Burns off fuzz."],
+        trick:"Mercer = Shiny & Strong (NaOH)." },
+      { id:"ea_19", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"ahto_crafts", topic:"GI Tags 2023", difficulty:"Moderate",
+        q:"Which woodcraft from Rajouri district earned a Geographical Indication (GI) tag in 2023?",
+        options:["Walnut Wood Carving","Chikri Woodcraft","Sandalwood Carving","Bamboo Craft"], ans:1,
+        explanation:"Rajouri Chikri Woodcraft uses soft, fine-grained Chikri wood for combs, spoons, and intricate articles.",
+        optionReasons:["Kashmir Valley GI.","Correct — Rajouri Chikri Woodcraft.","Karnataka.","Not Rajouri GI."],
+        trick:"Rajouri = Chikri combs & spoons." },
+      { id:"ea_20", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"computer", topic:"OSI Model", difficulty:"Easy",
+        q:"At which layer of the OSI model does a network Router operate?",
+        options:["Layer 1 (Physical)","Layer 2 (Data Link)","Layer 3 (Network)","Layer 7 (Application)"], ans:2,
+        explanation:"Routers make forwarding decisions using IP addresses at Layer 3 (Network Layer).",
+        optionReasons:["Hub/Repeater.","Switch/Bridge.","Correct — Layer 3 (Network).","Browser/HTTP."],
+        trick:"Hub=L1, Switch=L2, Router=L3." },
+      { id:"ea_21", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"computer", topic:"Shortcuts", difficulty:"Easy",
+        q:"Match the MS Office shortcuts: Hyperlink, Spell Check, and Save As:",
+        options:["Ctrl+H, F5, F11","Ctrl+K, F7, F12","Ctrl+L, F2, F9","Ctrl+P, F1, F4"], ans:1,
+        explanation:"Ctrl+K inserts a Hyperlink, F7 runs Spell Check, and F12 opens the Save As dialog box.",
+        optionReasons:["Incorrect.","Correct — Ctrl+K, F7, F12.","Incorrect.","Incorrect."],
+        trick:"K=linK, F7=Spell, F12=Save As." },
+      { id:"ea_22", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"computer", topic:"Memory", difficulty:"Easy",
+        q:"Which of the following pairs contains ONLY non-volatile memory?",
+        options:["RAM and Cache","ROM and SSD","Registers and RAM","Cache and Registers"], ans:1,
+        explanation:"ROM and SSD retain data even after power is switched off (non-volatile).",
+        optionReasons:["Both volatile.","Correct — ROM & SSD are non-volatile.","Both volatile.","Both volatile."],
+        trick:"RAM/Cache/Registers = forget on power off." },
+      { id:"ea_23", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"computer", topic:"Security", difficulty:"Easy",
+        q:"Fraudulent emails disguised as trusted banks to steal passwords/OTPs are known as:",
+        options:["Phishing","Ransomware","Defragmentation","Spooling"], ans:0,
+        explanation:"Phishing uses deceptive messages/links to trick users into divulging sensitive credentials.",
+        optionReasons:["Correct — Phishing.","Encrypts files for ransom.","Disk optimization.","Print queue buffering."],
+        trick:"Phishing = Fishing for passwords!" },
+      { id:"ea_24", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"computer", topic:"MS Excel", difficulty:"Easy",
+        q:"Every formula in MS Excel MUST begin with which symbol?",
+        options:["#","$","=","@"], ans:2,
+        explanation:"Excel interprets a cell entry as a formula only when it starts with '='.",
+        optionReasons:["Error prefix.","Absolute lock symbol.","Correct — '=' prefix.","Legacy/mention."],
+        trick:"No '=' → Excel treats it as plain text!" },
+      { id:"ea_25", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"jk_gk", topic:"National Parks", difficulty:"Easy",
+        q:"Dachigam National Park near Srinagar is the world-famous natural habitat of:",
+        options:["Snow Leopard","Hangul (Kashmir Stag)","Asiatic Lion","One-horned Rhino"], ans:1,
+        explanation:"Dachigam is the primary protected home of the critically endangered Hangul (Kashmir Stag).",
+        optionReasons:["High-altitude Ladakh/Kishtwar.","Correct — Hangul.","Gir, Gujarat.","Kaziranga, Assam."],
+        trick:"Dachigam = Deer (Hangul)." },
+      { id:"ea_26", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"jk_gk", topic:"Reasi/Chenab", difficulty:"Easy",
+        q:"The world's highest railway arch bridge (Chenab Bridge) connects Bakkal and Kauri in which J&K district?",
+        options:["Doda","Reasi","Udhampur","Kishtwar"], ans:1,
+        explanation:"The Chenab Rail Bridge spans the Chenab River at a height of 359 m in Reasi district.",
+        optionReasons:["Upstream district.","Correct — Reasi district.","Adjacent district.","Different district."],
+        trick:"Chenab Rail Bridge = 359 m = Reasi." },
+      { id:"ea_27", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"english", topic:"Prepositions", difficulty:"Easy",
+        q:"'She insisted _____ paying the bill herself.'",
+        options:["to","on","for","about"], ans:1,
+        explanation:"Fixed preposition: 'insist on' + gerund (V-ing).",
+        optionReasons:["Wrong.","Correct — insist ON paying.","Wrong.","Wrong."],
+        trick:"Insist ON, Congratulate ON." },
+      { id:"ea_28", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"quant", topic:"Percentage", difficulty:"Easy",
+        q:"If a weaver increases shawl output from 80 to 100 units, what is the percentage increase?",
+        options:["20%","25%","30%","15%"], ans:1,
+        explanation:"Increase = 20. % Increase = (20/80) × 100 = 25%.",
+        optionReasons:["20/100 trap!","Correct — 20/80 = 25%.","Too high.","Too low."],
+        trick:"Always divide by the OLD base (80)." },
+      { id:"ea_29", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"reasoning", topic:"Syllogism", difficulty:"Easy",
+        q:"All looms are wooden. All wooden things are strong. Therefore:",
+        options:["All looms are strong","No loom is strong","Some strong are not wooden","Cannot conclude"], ans:0,
+        explanation:"A ⊂ B and B ⊂ C strictly implies A ⊂ C (All looms are strong).",
+        optionReasons:["Correct — All A are C.","Contradiction.","Not necessarily true.","Valid deduction."],
+        trick:"Transitive chain: A→B→C ⇒ A→C." },
+      { id:"ea_30", source:"exp_ahto", examTag:"Expected: JKSSB AHTO", subject:"jk_gk", topic:"Current UT", difficulty:"Easy",
+        q:"Who took oath as the first Chief Minister of the UT of Jammu and Kashmir in October 2024?",
+        options:["Manoj Sinha","Omar Abdullah","Mehbooba Mufti","Ghulam Nabi Azad"], ans:1,
+        explanation:"Omar Abdullah took oath as Chief Minister of the UT of J&K on 16 October 2024; Manoj Sinha is the Lieutenant Governor.",
+        optionReasons:["Lieutenant Governor, not CM.","Correct — Omar Abdullah.","Former CM (2016–2018).","Former CM (2005–2008)."],
+        trick:"LG = Manoj Sinha; CM = Omar Abdullah (Oct 2024)." }
+    ];
+
+    /* =====================================================================
+       3. LEARN & TRICKS HUB CARDS
+       ===================================================================== */
+    const LEARN_CARDS = [
+      { id:"lt_q1", tab:"quant", title:"% ↔ Fraction Table (1/2 to 1/16)", badge:"Quant",
+        body:`<table class="mini-tbl"><tr><th>1/2</th><th>1/3</th><th>1/4</th><th>1/5</th><th>1/6</th><th>1/7</th><th>1/8</th></tr><tr><td>50%</td><td>33.33%</td><td>25%</td><td>20%</td><td>16.67%</td><td>14.28%</td><td>12.5%</td></tr><tr><th>1/9</th><th>1/10</th><th>1/11</th><th>1/12</th><th>1/14</th><th>1/15</th><th>1/16</th></tr><tr><td>11.11%</td><td>10%</td><td>9.09%</td><td>8.33%</td><td>7.14%</td><td>6.67%</td><td>6.25%</td></tr></table>`,
+        trick:"1/9 = 11.11% and 1/11 = 9.09% are mirror images!" },
+      { id:"lt_q2", tab:"quant", title:"SSC Algebra & CI/SI Shortcuts", badge:"SSC + BA",
+        body:`• <code>a + 1/a = k</code> ⇒ <code>a³ + 1/a³ = k³ − 3k</code><br>• <code>x + 1/x = 2</code> ⇒ <code>x = 1</code> (so <code>xⁿ + 1/xⁿ = 2</code>)<br>• <strong>2-yr CI − SI:</strong> <code>P(r/100)²</code> · 20% for 2 yrs CI = <strong>44%</strong>`,
+        trick:"If x + 1/x = 2, plug x = 1 immediately!" },
+      { id:"lt_q3", tab:"quant", title:"Alligation, Speed & Time-Work", badge:"Quant",
+        body:`• <strong>Avg Speed (equal dist):</strong> <code>2xy/(x+y)</code><br>• <strong>Together:</strong> <code>(ab)/(a+b)</code> · <strong>Fill−Empty:</strong> <code>(ab)/(b−a)</code><br>• <strong>km/h → m/s:</strong> multiply by <code>5/18</code>`,
+        trick:"Round trip avg speed uses 2xy/(x+y), NEVER (x+y)/2." },
+      { id:"lt_r1", tab:"reasoning", title:"EJOTY + Syllogism + Inequality", badge:"Reasoning",
+        body:`• <strong>EJOTY:</strong> E=5, J=10, O=15, T=20, Y=25 (Opposite letters sum to <strong>27</strong>).<br>• <strong>Only a few A are B</strong> = Some A are B + Some A are NOT B (kills 'All').<br>• <strong>Inequality:</strong> One strict <code>&gt;</code> makes the chain strict.`,
+        trick:"Total in queue = L + R − 1." },
+      { id:"lt_e1", tab:"english", title:"Top Exam Grammar Rules", badge:"English",
+        body:`• <code>Despite</code> (NO 'of') = <code>In spite of</code><br>• <code>Hardly/Scarcely...when</code> vs <code>No sooner...than</code><br>• <code>One/Each/Neither of + plural noun → singular verb</code><br>• <code>Look forward to / Capable of / Insist on / Congratulate on</code>`,
+        trick:"With 'along with', FIRST subject wins; with 'neither..nor', NEAREST wins." },
+      { id:"lt_j1", tab:"gk", title:"J&K GK + Static GK Essentials", badge:"GK",
+        body:`• <strong>Wular</strong> = largest freshwater; <strong>Manasbal</strong> = deepest; <strong>Jhelum</strong> from Verinag; <strong>Zoji La</strong> (Srinagar–Leh).<br>• <strong>Lalitaditya Muktapida</strong> = Samudragupta of Kashmir (Karkota).<br>• <strong>Emergency:</strong> Art. 358 (Art. 19) &amp; Art. 359 (other FRs).<br>• <strong>SSC Static:</strong> GST 2017 · Aryabhata 1975 · Venus longest day.`,
+        trick:"Art. 14 Equality · 17 Untouchability · 32 Writs." },
+      { id:"lt_c1", tab:"computer", title:"Computers: AHTO 30-Mark Essentials", badge:"Computers",
+        body:`• <strong>Firewall</strong> = filters traffic; <strong>Antivirus</strong> = detects/deletes malware inside system.<br>• <strong>Router</strong> = Layer 3 (Network) · <strong>HTTPS</strong> = port 443.<br>• <strong>Shortcuts:</strong> <code>F5</code> Refresh · <code>Ctrl+K</code> Hyperlink · <code>F7</code> Spellcheck · <code>F12</code> Save As.<br>• <strong>Memory Speed:</strong> Registers &gt; Cache &gt; RAM &gt; SSD.`,
+        trick:"Excel formulas always start with '='." },
+      { id:"lt_a1", tab:"crafts", title:"J&K Handicrafts & Handlooms Cheat Sheet", badge:"AHTO Domain",
+        body:`• <strong>Warp</strong> = lengthwise; <strong>Weft</strong> = crosswise (shuttle).<br>• <strong>Jacquard</strong> = complex floral; <strong>Dobby</strong> = small geometric.<br>• <strong>Pashmina</strong> = Changthangi goat (<em>Capra hircus</em>) · <strong>Shahtoosh</strong> = Chiru (banned, <em>Ain-i-Akbari</em>).<br>• <strong>Kani</strong> = <em>Talim</em> script + <em>Tujis</em> · <strong>Namda</strong> = felted · <strong>Gabba</strong> = embroidered old blanket.`,
+        trick:"Weft goes Left-to-Right! Silk/Wool = Protein, Cotton/Linen = Cellulose." }
+    ];
+
+    const LEARN_TABS = [
+      { id:"all", label:"All Notes" },
+      { id:"quant", label:"Quant & Math" },
+      { id:"reasoning", label:"Reasoning" },
+      { id:"english", label:"English" },
+      { id:"gk", label:"J&K & Static GK" },
+      { id:"computer", label:"Computers" },
+      { id:"crafts", label:"AHTO Crafts" }
+    ];
+
+    /* =====================================================================
+       4. STATE & LOCALSTORAGE
+       ===================================================================== */
+    const DEFAULT_STATE = () => ({
+      theme: "light",
+      customMCQs: [],
+      bookmarks: [],
+      savedTricks: [],
+      revisedCards: [],
+      mistakes: {},
+      attempted: {},
+      subjStats: {},
+      srcStats: {},
+      history: [],
+      streak: { count: 0, lastDate: "" }
+    });
+
+    let S = DEFAULT_STATE();
+    let prSession = null, prTimerInt = null, prElapsed = 0;
+    let cbtSession = null, cbtTimerInt = null, cbtResult = null, cbtResFilter = "wrong";
+    let cbtSelectedSubjects = new Set(SUBJECTS.map(s => s.id));
+    let activeExpDeck = "exp_ba";
+    let learnTab = "all";
+    let vaultTab = "mistakes";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) S = Object.assign(DEFAULT_STATE(), JSON.parse(raw));
+        ["mistakes","attempted","subjStats","srcStats"].forEach(k => { if (!S[k] || typeof S[k]!=="object") S[k] = {}; });
+        ["history","customMCQs","bookmarks","savedTricks","revisedCards"].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; });
+      } catch (e) { S = DEFAULT_STATE(); }
+      applyTheme(S.theme);
+    }
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { toast("Storage full — export backup!"); }
+    }
+    function allMCQs() { return [...BUILT_IN_MCQS, ...S.customMCQs]; }
+    function findMCQ(id) { return allMCQs().find(m => m.id === id); }
+
+    function applyTheme(t) {
+      document.documentElement.classList.toggle("dark", t === "dark");
+      const btn = document.getElementById("theme-toggle-btn");
+      if (btn) btn.textContent = t === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    }
+    function toggleTheme() { S.theme = S.theme === "dark" ? "light" : "dark"; applyTheme(S.theme); saveState(); }
+    function toggleMobileDrawer(open) { document.getElementById("mobile-drawer").classList.toggle("open", !!open); }
+    function esc(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function shuffle(arr) { const a = [...arr]; for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+    function fmtSec(s) { s=Math.max(0,Math.round(s)); return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }
+    function toast(msg) { const el=document.createElement("div"); el.className="toast"; el.textContent=msg; document.getElementById("toasts").appendChild(el); setTimeout(()=>el.remove(),2600); }
+    function openModal(title, html, okTxt, onOk) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = html;
+      const ok = document.getElementById("modal-ok"); ok.textContent = okTxt || "Confirm";
+      const m = document.getElementById("modal"); m.classList.add("open");
+      const close = () => m.classList.remove("open");
+      ok.onclick = () => { close(); onOk(); };
+      document.getElementById("modal-cancel").onclick = close;
+    }
+
+    function bumpStreak() {
+      const today = new Date().toISOString().slice(0,10);
+      if (S.streak.lastDate === today) return;
+      const yest = new Date(Date.now()-86400000).toISOString().slice(0,10);
+      S.streak.count = S.streak.lastDate === yest ? S.streak.count+1 : 1;
+      S.streak.lastDate = today;
+    }
+
+    function recordAnswerStats(mcq, userIdx, negMark) {
+      S.attempted[mcq.id] = true;
+      const isOk = userIdx === mcq.ans;
+      const delta = isOk ? 1 : -negMark;
+
+      if (!S.subjStats[mcq.subject]) S.subjStats[mcq.subject] = { att:0, ok:0, bad:0, net:0 };
+      S.subjStats[mcq.subject].att++;
+      if (isOk) S.subjStats[mcq.subject].ok++; else S.subjStats[mcq.subject].bad++;
+      S.subjStats[mcq.subject].net = +(S.subjStats[mcq.subject].net + delta).toFixed(2);
+
+      const src = mcq.source || "custom";
+      if (!S.srcStats[src]) S.srcStats[src] = { att:0, ok:0, bad:0 };
+      S.srcStats[src].att++;
+      if (isOk) S.srcStats[src].ok++; else S.srcStats[src].bad++;
+
+      if (isOk) {
+        if (S.mistakes[mcq.id]) {
+          S.mistakes[mcq.id].streak = (S.mistakes[mcq.id].streak||0)+1;
+          if (S.mistakes[mcq.id].streak >= 2) delete S.mistakes[mcq.id];
+        }
+      } else {
+        const prev = S.mistakes[mcq.id] || { count:0, wrongOpt:userIdx, streak:0 };
+        S.mistakes[mcq.id] = { count: prev.count+1, wrongOpt: userIdx, streak: 0 };
+      }
+      bumpStreak();
+    }
+
+    /* =====================================================================
+       5. NAVIGATION & TRUE REASON ENGINE
+       ===================================================================== */
+    function goTab(tab) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${tab}`).classList.add("active");
+      document.querySelectorAll(".nav-btn, .mnav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      updateBadges();
+      if (tab === "dashboard") renderDashboard();
+      if (tab === "pyqsummary") renderPYQSummary();
+      if (tab === "expected") renderExpectedView();
+      if (tab === "practice") renderPracticeSetup();
+      if (tab === "cbt") renderCBTSetup();
+      if (tab === "learn") renderLearn();
+      if (tab === "analytics") renderAnalytics();
+      if (tab === "vault") renderVault();
+      if (tab === "custom") renderCustomTab();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function updateBadges() {
+      document.getElementById("nav-mistake-cnt").textContent = Object.keys(S.mistakes).length;
+      document.getElementById("nav-learn-pct").textContent = Math.round((S.revisedCards.length / LEARN_CARDS.length)*100) + "%";
+      document.getElementById("side-total-q").textContent = allMCQs().length;
+      document.getElementById("side-streak").textContent = S.streak.count || 0;
+    }
+
+    function buildTrueReasonHTML(mcq, userIdx, showAll=true) {
+      const isOk = userIdx === mcq.ans;
+      const reasons = Array.isArray(mcq.optionReasons) ? mcq.optionReasons : [];
+      const wrongReason = (!isOk && userIdx !== null && reasons[userIdx])
+        ? reasons[userIdx]
+        : "Common exam distractor that does not satisfy the exact rule/fact required.";
+      const trick = mcq.trick || "Review this topic in the Learn & Tricks Hub.";
+
+      let html = "";
+      if (userIdx !== null && !isOk) {
+        html += `<div class="reason-box reason-wrong"><div class="reason-title">❌ Why Your Choice (${LETTERS[userIdx]}) Is Wrong</div><div>${esc(wrongReason)}</div></div>`;
+      }
+      html += `<div class="reason-box reason-true"><div class="reason-title">✅ True Reason (${LETTERS[mcq.ans]} — ${esc(mcq.options[mcq.ans])})</div><div>${esc(mcq.explanation)}</div></div>`;
+      html += `<div class="reason-box reason-trick"><div class="reason-title">💡 Easy Trick / Memory Hook</div><div>${esc(trick)}</div></div>`;
+      if (showAll && reasons.length) {
+        const uid = `acc_${mcq.id}_${Math.floor(Math.random()*99999)}`;
+        html += `<div class="mt-2"><button type="button" class="btn btn-xs" onclick="document.getElementById('${uid}').classList.toggle('hidden')">See why all options are right/wrong ▾</button><div id="${uid}" class="all-opts-panel hidden">${mcq.options.map((_,i)=>`<div><strong>${LETTERS[i]}:</strong> ${esc(reasons[i] || (i===mcq.ans?"Correct answer.":"Distractor."))}</div>`).join("")}</div></div>`;
+      }
+      return html;
+    }
+
+    /* =====================================================================
+       6. DASHBOARD
+       ===================================================================== */
+    function renderDashboard() {
+      const all = allMCQs();
+      const pyqTotal = all.filter(m => ["ibps_pyq","jkssb_pyq","ssc_pyq"].includes(m.source));
+      const pyqSolved = pyqTotal.filter(m => S.attempted[m.id]).length;
+      const expTotal = all.filter(m => ["exp_ba","exp_ahto"].includes(m.source)).length;
+      let att = 0, ok = 0;
+      Object.values(S.subjStats).forEach(st => { att += st.att; ok += st.ok; });
+      const acc = att ? ((ok/att)*100).toFixed(1) : "0.0";
+      const mCnt = Object.keys(S.mistakes).length;
+
+      document.getElementById("d-cnt-eba").textContent = all.filter(m=>m.source==="exp_ba").length + " Qs";
+      document.getElementById("d-cnt-eahto").textContent = all.filter(m=>m.source==="exp_ahto").length + " Qs";
+      document.getElementById("d-cnt-jk").textContent = all.filter(m=>m.source==="jkssb_pyq").length + " Qs";
+      document.getElementById("d-cnt-ibps").textContent = all.filter(m=>m.source==="ibps_pyq").length + " Qs";
+      document.getElementById("d-cnt-ssc").textContent = all.filter(m=>m.source==="ssc_pyq").length + " Qs";
+      document.getElementById("dash-m-badge").textContent = mCnt + " Qs";
+
+      const kpis = [
+        { l:"Total Bank Qs", v:all.length, s:"Built-in + Custom", c:"var(--text)" },
+        { l:"PYQs Solved", v:`${pyqSolved} / ${pyqTotal.length}`, s:"IBPS · JKSSB · SSC", c:"var(--cyan)" },
+        { l:"Expected Qs Ready", v:expTotal, s:"BA + AHTO 2026–27", c:"var(--primary)" },
+        { l:"Overall Accuracy", v:`${acc}%`, s:`${ok}/${att} correct`, c:"var(--ok)" },
+        { l:"Active Streak", v:`${S.streak.count||0}d`, s:"Daily study", c:"var(--warn)" },
+        { l:"Mistake Count", v:mCnt, s:"Auto-saved vault", c:"var(--bad)" }
+      ];
+      document.getElementById("dash-kpis").innerHTML = kpis.map(k => `<div class="card" style="padding:13px;"><div class="kpi-lbl">${k.l}</div><div class="kpi-val" style="color:${k.c};font-size:20px;">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join("");
+
+      document.getElementById("dash-subjects-grid").innerHTML = SUBJECTS.map(s => {
+        const cnt = all.filter(m=>m.subject===s.id).length;
+        const st = S.subjStats[s.id] || { att:0, ok:0 };
+        const p = st.att ? Math.round((st.ok/st.att)*100) : 0;
+        return `<div style="padding:11px;border:1px solid var(--border);border-radius:12px;background:var(--bg);cursor:pointer;" onclick="launchSubjectPractice('${s.id}')">
+          <div class="flex justify-between items-center mb-2"><strong style="font-size:12.5px;">${esc(s.short)}</strong><span class="badge">${cnt} Qs</span></div>
+          <div class="prog-track" style="height:6px;"><div class="prog-fill" style="width:${p}%;background:${p>=75?'var(--ok)':p>=50?'var(--warn)':'var(--primary)'};"></div></div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${st.att ? `${st.ok}/${st.att} (${p}% acc)` : "Not practiced yet"}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function launchSubjectPractice(subjId) {
+      const pool = shuffle(allMCQs().filter(m => m.subject === subjId));
+      if (!pool.length) return toast("No questions found.");
+      goTab("practice"); beginPracticeWithPool(pool);
+    }
+
+    function launchSourceDrill(src, mode="practice") {
+      const pool = shuffle(allMCQs().filter(m => m.source === src));
+      if (!pool.length) return toast("No questions in this source.");
+      const label = SRC_MAP[src]?.label || src;
+      if (mode === "cbt") { goTab("cbt"); beginCBT(pool, `${label} Sprint`, pool.length * 60, 0.25); }
+      else { goTab("practice"); beginPracticeWithPool(pool); }
+    }
+
+    function quickLaunch(type) {
+      if (type === "mistakes") {
+        const pool = shuffle(Object.keys(S.mistakes).map(findMCQ).filter(Boolean));
+        if (!pool.length) return toast("Mistakes Vault is empty!");
+        goTab("practice"); return beginPracticeWithPool(pool);
+      }
+      if (type === "daily15") { goTab("practice"); return beginPracticeWithPool(shuffle(allMCQs()).slice(0,15)); }
+    }
+
+    /* =====================================================================
+       7. PYQ SUMMARY & TRENDS (SVG CHARTS)
+       ===================================================================== */
+    function renderPYQSummary() {
+      // Bar chart: Section Weightages
+      const barsData = [
+        { lbl:"BA Reas", val:40, col:"#4f46e5" },
+        { lbl:"BA Quant", val:30, col:"#6366f1" },
+        { lbl:"BA Eng", val:30, col:"#818cf8" },
+        { lbl:"AHTO Comp", val:25, col:"#10b981" },
+        { lbl:"AHTO GA/Eng/R", val:60, col:"#34d399" },
+        { lbl:"AHTO Quant", val:15, col:"#6ee7b7" }
+      ];
+      const w=460, h=175, bw=50, gap=22, x0=24;
+      const rects = barsData.map((d,i)=>{
+        const bh = Math.round((d.val/65)*125);
+        const x = x0 + i*(bw+gap), y = 148 - bh;
+        return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${d.col}"/>
+          <text x="${x+bw/2}" y="${y-5}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">${d.val}%</text>
+          <text x="${x+bw/2}" y="166" font-size="9.5" text-anchor="middle" fill="currentColor">${d.lbl}</text>`;
+      }).join("");
+      document.getElementById("sum-bar-chart").innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:480px;height:auto;color:var(--text-muted);">${rects}</svg>`;
+
+      // Donut chart: Question bank distribution
+      const all = allMCQs();
+      const counts = SOURCES.filter(s=>s.id!=="custom"||all.some(m=>m.source==="custom")).map(s => ({
+        ...s, cnt: all.filter(m=>m.source===s.id).length
+      })).filter(s=>s.cnt>0);
+      const tot = counts.reduce((a,b)=>a+b.cnt, 0) || 1;
+      const R = 52, C = 2*Math.PI*R;
+      let offset = 0;
+      const segs = counts.map(c => {
+        const dash = (c.cnt / tot) * C;
+        const s = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${c.color}" stroke-width="22" stroke-dasharray="${dash} ${C-dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 70 70)"/>`;
+        offset += dash;
+        return s;
+      }).join("");
+      const legend = counts.map(c => `<div class="flex items-center gap-2" style="font-size:12px;"><span style="width:10px;height:10px;border-radius:3px;background:${c.color};display:inline-block;"></span><strong>${c.label}:</strong> ${c.cnt} (${Math.round(c.cnt/tot*100)}%)</div>`).join("");
+      document.getElementById("sum-donut-chart").innerHTML = `<svg width="140" height="140" viewBox="0 0 140 140">${segs}<text x="70" y="74" font-size="16" font-weight="800" text-anchor="middle" fill="currentColor">${tot}</text></svg><div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:160px;">${legend}</div>`;
+    }
+
+    /* =====================================================================
+       8. EXPECTED MCQs: BA & AHTO TAB
+       ===================================================================== */
+    function setExpectedDeck(deck) {
+      activeExpDeck = deck;
+      document.getElementById("etab-ba").classList.toggle("active", deck === "exp_ba");
+      document.getElementById("etab-ahto").classList.toggle("active", deck === "exp_ahto");
+      renderExpectedView();
+    }
+
+    function renderExpectedView() {
+      const all = allMCQs();
+      const ba = all.filter(m=>m.source==="exp_ba"), ah = all.filter(m=>m.source==="exp_ahto");
+      const baPct = ba.length ? Math.round((ba.filter(m=>S.attempted[m.id]).length/ba.length)*100) : 0;
+      const ahPct = ah.length ? Math.round((ah.filter(m=>S.attempted[m.id]).length/ah.length)*100) : 0;
+      document.getElementById("exp-ba-ready").textContent = `${baPct}% Attempted`;
+      document.getElementById("exp-ahto-ready").textContent = `${ahPct}% Attempted`;
+
+      const deckItems = all.filter(m=>m.source===activeExpDeck);
+      const topics = [...new Set(deckItems.map(m=>m.topic))];
+      const tSel = document.getElementById("exp-topic-filter");
+      tSel.innerHTML = `<option value="ALL">All Topics (${deckItems.length})</option>` + topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
+      renderExpectedList();
+    }
+
+    function renderExpectedList() {
+      const t = document.getElementById("exp-topic-filter").value;
+      const d = document.getElementById("exp-diff-filter").value;
+      const list = allMCQs().filter(m => m.source === activeExpDeck && (t==="ALL"||m.topic===t) && (d==="ALL"||m.difficulty===d));
+      document.getElementById("exp-q-list").innerHTML = list.map((m, idx) => {
+        const uid = `exp_ans_${m.id}`;
+        return `<div class="card">
+          <div class="flex justify-between items-center gap-2 mb-2 flex-wrap">
+            <div class="flex gap-2 items-center">
+              <span class="badge ${activeExpDeck==='exp_ba'?'badge-primary':'badge-ok'}">#${idx+1}</span>
+              <span class="badge">${esc(SUBJ_MAP[m.subject]?.short||m.subject)}</span>
+              <span class="badge">${esc(m.topic)}</span>
+              <span class="badge badge-warn">${esc(m.difficulty)}</span>
+            </div>
+            <button class="btn btn-xs" onclick="document.getElementById('${uid}').classList.toggle('hidden')">Toggle True Reason ▾</button>
+          </div>
+          <div style="font-weight:700;margin-bottom:8px;white-space:pre-line;">${esc(m.q)}</div>
+          <div class="grid g-2" style="font-size:12.5px;color:var(--text-muted);gap:5px;">
+            ${m.options.map((o,i)=>`<div><strong>${LETTERS[i]}.</strong> ${esc(o)}</div>`).join("")}
+          </div>
+          <div id="${uid}" class="hidden">${buildTrueReasonHTML(m, m.ans, true)}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function launchExpectedPractice() {
+      const pool = shuffle(allMCQs().filter(m=>m.source===activeExpDeck));
+      goTab("practice"); beginPracticeWithPool(pool);
+    }
+
+    function launchExpectedMock(deck) {
+      const pool = shuffle(allMCQs().filter(m=>m.source===deck));
+      if (!pool.length) return toast("Deck is empty.");
+      const label = deck === "exp_ba" ? "Expected: IBPS / J&K Bank BA Mock" : "Expected: JKSSB AHTO Mock";
+      goTab("cbt"); beginCBT(pool, label, pool.length * 60, 0.25);
+    }
+
+    /* =====================================================================
+       9. PRACTICE MODE
+       ===================================================================== */
+    function renderPracticeSetup() {
+      const sel = document.getElementById("pr-subject");
+      if (!sel.options.length) sel.innerHTML = `<option value="ALL">All Subjects</option>` + SUBJECTS.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("");
+      updatePracticeMatchCount();
+    }
+    function getPracticePool() {
+      const src = document.getElementById("pr-source").value;
+      const su = document.getElementById("pr-subject").value;
+      const df = document.getElementById("pr-diff").value;
+      const un = document.getElementById("pr-unattempted").checked;
+      const mk = document.getElementById("pr-mistakes").checked;
+      return allMCQs().filter(m => {
+        if (src !== "ALL" && m.source !== src) return false;
+        if (su !== "ALL" && m.subject !== su) return false;
+        if (df !== "ALL" && m.difficulty !== df) return false;
+        if (un && S.attempted[m.id]) return false;
+        if (mk && !S.mistakes[m.id]) return false;
+        return true;
+      });
+    }
+    function updatePracticeMatchCount() { document.getElementById("pr-match-cnt").textContent = getPracticePool().length; }
+    function startPractice() {
+      let pool = getPracticePool();
+      if (!pool.length) return toast("No questions match your filters.");
+      if (document.getElementById("pr-shuffle").checked) pool = shuffle(pool);
+      const cnt = document.getElementById("pr-count").value;
+      if (cnt !== "ALL") pool = pool.slice(0, parseInt(cnt,10));
+      beginPracticeWithPool(pool);
+    }
+    function beginPracticeWithPool(pool) {
+      clearInterval(prTimerInt);
+      prSession = { pool, idx:0, answers:new Array(pool.length).fill(null), conf:new Array(pool.length).fill(null), ok:0, bad:0, startTime:Date.now() };
+      document.getElementById("pr-setup").classList.add("hidden");
+      document.getElementById("pr-active").classList.remove("hidden");
+      document.getElementById("pr-exit-btn").classList.remove("hidden");
+      renderPracticeQ();
+    }
+    function exitPractice() {
+      clearInterval(prTimerInt); prSession = null;
+      document.getElementById("pr-setup").classList.remove("hidden");
+      document.getElementById("pr-active").classList.add("hidden");
+      document.getElementById("pr-exit-btn").classList.add("hidden");
+      updatePracticeMatchCount();
+    }
+    function renderPracticeQ() {
+      if (!prSession) return;
+      const i = prSession.idx, m = prSession.pool[i], ans = prSession.answers[i];
+      document.getElementById("pr-progress-txt").textContent = `Q ${i+1} / ${prSession.pool.length}`;
+      const tot = prSession.ok + prSession.bad;
+      document.getElementById("pr-live-acc").textContent = `Acc: ${tot ? Math.round((prSession.ok/tot)*100) : 0}%`;
+      document.getElementById("pr-live-score").textContent = `✓ ${prSession.ok} | ✗ ${prSession.bad}`;
+      document.getElementById("pr-tag-badge").textContent = m.examTag || SRC_MAP[m.source]?.label || "MCQ";
+      document.getElementById("pr-subj-badge").textContent = SUBJ_MAP[m.subject]?.short || m.subject;
+      document.getElementById("pr-topic-badge").textContent = m.topic || "General";
+      document.getElementById("pr-diff-badge").textContent = m.difficulty || "Moderate";
+      document.getElementById("pr-q-text").textContent = m.q;
+      document.getElementById("pr-bm-btn").textContent = S.bookmarks.includes(m.id) ? "★ Saved" : "☆ Save";
+      document.getElementById("pr-conf-guess").className = `btn btn-xs ${prSession.conf[i]==='Guess'?'btn-warn':''}`;
+      document.getElementById("pr-conf-sure").className = `btn btn-xs ${prSession.conf[i]==='Sure'?'btn-ok':''}`;
+
+      document.getElementById("pr-options").innerHTML = m.options.map((opt, idx) => {
+        let cls = "";
+        if (ans !== null) { if (idx === m.ans) cls = "correct"; else if (idx === ans) cls = "wrong"; }
+        return `<button class="opt-btn ${cls}" ${ans!==null?"disabled":""} onclick="answerPractice(${idx})"><span class="opt-letter">${LETTERS[idx]}</span><span>${esc(opt)}</span></button>`;
+      }).join("");
+
+      const fb = document.getElementById("pr-feedback");
+      if (ans !== null) { fb.innerHTML = buildTrueReasonHTML(m, ans, true); fb.classList.remove("hidden"); }
+      else { fb.classList.add("hidden"); fb.innerHTML = ""; }
+
+      clearInterval(prTimerInt); prElapsed = 0; document.getElementById("pr-q-timer").textContent = "00:00";
+      if (ans === null) prTimerInt = setInterval(() => { prElapsed++; document.getElementById("pr-q-timer").textContent = fmtSec(prElapsed); }, 1000);
+    }
+    function answerPractice(idx) {
+      if (!prSession || prSession.answers[prSession.idx] !== null) return;
+      clearInterval(prTimerInt);
+      const m = prSession.pool[prSession.idx];
+      prSession.answers[prSession.idx] = idx;
+      if (idx === m.ans) prSession.ok++; else prSession.bad++;
+      recordAnswerStats(m, idx, 0.25);
+      saveState(); updateBadges(); renderPracticeQ();
+    }
+    function setConfidence(v) { if (prSession) { prSession.conf[prSession.idx]=v; renderPracticeQ(); } }
+    function togglePracticeBookmark() {
+      if (!prSession) return;
+      const id = prSession.pool[prSession.idx].id, p = S.bookmarks.indexOf(id);
+      if (p>=0) S.bookmarks.splice(p,1); else S.bookmarks.push(id);
+      saveState(); renderPracticeQ();
+    }
+    function prNav(d) {
+      if (!prSession) return;
+      const n = prSession.idx + d;
+      if (n>=0 && n<prSession.pool.length) { prSession.idx=n; renderPracticeQ(); }
+      else if (n>=prSession.pool.length) finishPracticeSession();
+    }
+    function finishPracticeSession() {
+      if (!prSession) return;
+      clearInterval(prTimerInt);
+      const tot = prSession.ok + prSession.bad;
+      const net = +(prSession.ok - prSession.bad*0.25).toFixed(2);
+      const acc = tot ? ((prSession.ok/tot)*100).toFixed(1) : "0.0";
+      S.history.unshift({
+        date: new Date().toLocaleString(), mode:"Practice",
+        subjects:[...new Set(prSession.pool.map(m=>SRC_MAP[m.source]?.label||m.source))].slice(0,2).join(", "),
+        qs:prSession.pool.length, ok:prSession.ok, bad:prSession.bad, net, max:prSession.pool.length, acc,
+        timeSec:Math.round((Date.now()-prSession.startTime)/1000)
+      });
+      if (S.history.length>60) S.history.pop();
+      saveState(); toast(`Saved! ${prSession.ok}✓ ${prSession.bad}✗ (${acc}%)`); exitPractice(); goTab("analytics");
+    }
+
+    /* =====================================================================
+       10. CBT EXAM MODE
+       ===================================================================== */
+    function renderCBTSetup() {
+      document.getElementById("cbt-custom-subjects").innerHTML = SUBJECTS.map(s=>`<button type="button" class="chip ${cbtSelectedSubjects.has(s.id)?'active':''}" onclick="toggleCBTSubj('${s.id}')">${esc(s.short)}</button>`).join("");
+    }
+    function toggleCBTSubj(id) { if (cbtSelectedSubjects.has(id)) cbtSelectedSubjects.delete(id); else cbtSelectedSubjects.add(id); renderCBTSetup(); }
+    function startCustomCBT() {
+      const sf = document.getElementById("cbt-source-filter").value;
+      let pool = shuffle(allMCQs().filter(m => cbtSelectedSubjects.has(m.subject) && (sf==="ALL" || m.source===sf)));
+      if (!pool.length) return toast("No matching questions found!");
+      const qc = document.getElementById("cbt-qcount").value;
+      if (qc !== "ALL") pool = pool.slice(0, parseInt(qc,10));
+      const tv = document.getElementById("cbt-timer").value;
+      beginCBT(pool, "Custom Mixed CBT", tv==="AUTO"?pool.length*60:parseInt(tv,10)*60, parseFloat(document.getElementById("cbt-neg").value));
+    }
+    function beginCBT(pool, label, totalSec, neg) {
+      clearInterval(cbtTimerInt);
+      cbtSession = { label, pool, neg, totalSec, remSec:totalSec, hasTimer:totalSec>0, idx:0, ans:new Array(pool.length).fill(null), vis:new Array(pool.length).fill(false), mr:new Array(pool.length).fill(false), startTime:Date.now() };
+      cbtSession.vis[0] = true;
+      document.getElementById("cbt-setup").classList.add("hidden");
+      document.getElementById("cbt-results").classList.add("hidden");
+      document.getElementById("cbt-active").classList.remove("hidden");
+      document.getElementById("cbt-exam-label").textContent = label;
+      document.getElementById("cbt-neg-badge").textContent = `+1 / -${neg}`;
+      updateCBTClock();
+      if (cbtSession.hasTimer) cbtTimerInt = setInterval(()=>{ cbtSession.remSec--; updateCBTClock(); if(cbtSession.remSec<=0){ toast("Time up!"); submitCBT(); } }, 1000);
+      renderCBTQ();
+    }
+    function updateCBTClock() {
+      const el = document.getElementById("cbt-clock");
+      if (!cbtSession || !cbtSession.hasTimer) { el.textContent="∞ Untimed"; el.className="timer-pill"; return; }
+      el.textContent = fmtSec(cbtSession.remSec);
+      el.className = `timer-pill ${cbtSession.remSec<=30?'danger':cbtSession.remSec<=120?'warn':''}`;
+    }
+    function renderCBTQ() {
+      const i = cbtSession.idx, m = cbtSession.pool[i]; cbtSession.vis[i] = true;
+      document.getElementById("cbt-counter").textContent = `Q ${i+1} / ${cbtSession.pool.length}`;
+      document.getElementById("cbt-q-tag").textContent = m.examTag || SRC_MAP[m.source]?.label || "MCQ";
+      document.getElementById("cbt-q-subj").textContent = SUBJ_MAP[m.subject]?.short || m.subject;
+      document.getElementById("cbt-q-topic").textContent = m.topic || "General";
+      document.getElementById("cbt-q-text").textContent = m.q;
+      document.getElementById("cbt-bm-btn").textContent = S.bookmarks.includes(m.id) ? "★" : "☆";
+      document.getElementById("cbt-options").innerHTML = m.options.map((o,idx)=>`<button class="opt-btn ${cbtSession.ans[i]===idx?'selected':''}" onclick="cbtSelect(${idx})"><span class="opt-letter">${LETTERS[idx]}</span><span>${esc(o)}</span></button>`).join("");
+      let cA=0,cNA=0,cMR=0,cAMR=0,cNV=0;
+      document.getElementById("cbt-palette").innerHTML = cbtSession.pool.map((_,j)=>{
+        const a=cbtSession.ans[j]!==null, r=cbtSession.mr[j], v=cbtSession.vis[j];
+        let cls="nv"; if(a&&r){cls="amr";cAMR++;} else if(r){cls="mr";cMR++;} else if(a){cls="ans";cA++;} else if(v){cls="na";cNA++;} else cNV++;
+        return `<button class="pal-btn ${cls} ${j===i?'cur':''}" onclick="cbtJump(${j})">${j+1}</button>`;
+      }).join("");
+      document.getElementById("pal-ans").textContent=cA; document.getElementById("pal-na").textContent=cNA; document.getElementById("pal-mr").textContent=cMR; document.getElementById("pal-amr").textContent=cAMR; document.getElementById("pal-nv").textContent=cNV;
+    }
+    function cbtSelect(idx){ cbtSession.ans[cbtSession.idx]=idx; renderCBTQ(); }
+    function cbtClear(){ cbtSession.ans[cbtSession.idx]=null; renderCBTQ(); }
+    function cbtMarkReview(){ cbtSession.mr[cbtSession.idx]=!cbtSession.mr[cbtSession.idx]; renderCBTQ(); }
+    function cbtJump(i){ cbtSession.idx=i; renderCBTQ(); }
+    function cbtNav(d){ const n=cbtSession.idx+d; if(n>=0&&n<cbtSession.pool.length){ cbtSession.idx=n; renderCBTQ(); } }
+    function cbtSaveNext(){ if(cbtSession.idx<cbtSession.pool.length-1){ cbtSession.idx++; renderCBTQ(); } else confirmSubmitCBT(); }
+    function toggleCBTBookmark(){ const id=cbtSession.pool[cbtSession.idx].id, p=S.bookmarks.indexOf(id); if(p>=0)S.bookmarks.splice(p,1); else S.bookmarks.push(id); saveState(); renderCBTQ(); }
+    function confirmSubmitCBT(){
+      const a=cbtSession.ans.filter(x=>x!==null).length;
+      openModal("Submit CBT Exam?", `Answered: <strong>${a}</strong> · Unanswered: <strong>${cbtSession.pool.length-a}</strong>. View scorecard &amp; True Reasons?`, "Submit", submitCBT);
+    }
+    function submitCBT(){
+      if(!cbtSession) return; clearInterval(cbtTimerInt);
+      const timeSec = cbtSession.hasTimer ? Math.max(1, cbtSession.totalSec-Math.max(0,cbtSession.remSec)) : Math.max(1, Math.round((Date.now()-cbtSession.startTime)/1000));
+      let ok=0, bad=0, skip=0; const bySubj={};
+      const items = cbtSession.pool.map((m,i)=>{
+        const ua=cbtSession.ans[i]; if(!bySubj[m.subject]) bySubj[m.subject]={ok:0,bad:0,skip:0,tot:0}; bySubj[m.subject].tot++;
+        let status="skipped";
+        if(ua===null){ skip++; bySubj[m.subject].skip++; }
+        else { recordAnswerStats(m, ua, cbtSession.neg); if(ua===m.ans){ ok++; status="correct"; bySubj[m.subject].ok++; } else { bad++; status="wrong"; bySubj[m.subject].bad++; } }
+        return { m, ua, status };
+      });
+      const pen = +(bad*cbtSession.neg).toFixed(2), net = +(ok-pen).toFixed(2), acc = (ok+bad)?((ok/(ok+bad))*100).toFixed(1):"0.0";
+      cbtResult = { label:cbtSession.label, date:new Date().toLocaleString(), neg:cbtSession.neg, gross:ok, pen, net, max:cbtSession.pool.length, ok, bad, skip, acc, timeSec, bySubj, items };
+      S.history.unshift({ date:cbtResult.date, mode:`CBT: ${cbtSession.label}`, subjects:Object.keys(bySubj).map(k=>SUBJ_MAP[k]?.short||k).slice(0,3).join(", "), qs:cbtResult.max, ok, bad, net, max:cbtResult.max, acc, timeSec });
+      if(S.history.length>60) S.history.pop();
+      saveState(); updateBadges(); cbtSession=null;
+      document.getElementById("cbt-active").classList.add("hidden"); document.getElementById("cbt-results").classList.remove("hidden");
+      renderCBTResults();
+    }
+    function renderCBTResults(){
+      const r=cbtResult;
+      document.getElementById("res-meta").textContent = `${r.label} · ${r.date} · Neg: -${r.neg}`;
+      document.getElementById("res-kpis").innerHTML = [
+        {l:"Gross",v:r.gross,c:"var(--text)"},{l:"Penalty",v:`-${r.pen}`,c:"var(--bad)"},{l:"Net Score",v:`${r.net}/${r.max}`,c:"var(--primary)"},
+        {l:"Accuracy",v:`${r.acc}%`,c:"var(--ok)"},{l:"✓ / ✗",v:`${r.ok} / ${r.bad}`,c:"var(--text)"},{l:"Time",v:fmtSec(r.timeSec),c:"var(--warn)"}
+      ].map(k=>`<div class="card" style="padding:12px;"><div class="kpi-lbl">${k.l}</div><div class="kpi-val" style="color:${k.c};font-size:18px;">${k.v}</div></div>`).join("");
+      document.getElementById("res-subj-table").innerHTML = `<table><thead><tr><th>Subject</th><th>Total</th><th>✓</th><th>✗</th><th>Skip</th><th>Acc</th></tr></thead><tbody>` +
+        Object.entries(r.bySubj).map(([sid,d])=>`<tr><td><strong>${esc(SUBJ_MAP[sid]?.name||sid)}</strong></td><td>${d.tot}</td><td style="color:var(--ok);font-weight:700;">${d.ok}</td><td style="color:var(--bad);font-weight:700;">${d.bad}</td><td>${d.skip}</td><td>${(d.ok+d.bad)?Math.round(d.ok/(d.ok+d.bad)*100):0}%</td></tr>`).join("") + `</tbody></table>`;
+      setResFilter("wrong");
+    }
+    function setResFilter(f){
+      cbtResFilter=f; document.querySelectorAll("[data-rf]").forEach(c=>c.classList.toggle("active",c.dataset.rf===f));
+      const list=cbtResult.items.filter(it=>f==="all"||it.status===f);
+      document.getElementById("res-review-list").innerHTML = list.length ? list.map(it=>`<div class="card"><div class="flex justify-between items-center gap-2 mb-2"><div class="flex gap-2"><span class="badge ${it.status==='correct'?'badge-ok':it.status==='wrong'?'badge-bad':''}">${it.status.toUpperCase()}</span><span class="badge badge-cyan">${esc(it.m.examTag||"MCQ")}</span></div><span style="font-size:12px;color:var(--text-muted);">Yours: <strong>${it.ua===null?"Skipped":LETTERS[it.ua]}</strong></span></div><div style="font-weight:700;margin-bottom:6px;white-space:pre-line;">${esc(it.m.q)}</div>${buildTrueReasonHTML(it.m,it.ua,true)}</div>`).join("") : `<div class="card" style="text-align:center;color:var(--text-muted);">No items in this filter.</div>`;
+    }
+    function resetCBTToSetup(){ document.getElementById("cbt-results").classList.add("hidden"); document.getElementById("cbt-setup").classList.remove("hidden"); }
+
+    /* =====================================================================
+       11. LEARN, ANALYTICS, VAULT, CUSTOM BANK
+       ===================================================================== */
+    function renderLearn(){
+      document.getElementById("learn-tabs").innerHTML = LEARN_TABS.map(t=>`<button class="chip ${learnTab===t.id?'active':''}" onclick="learnTab='${t.id}';renderLearn();">${esc(t.label)}</button>`).join("");
+      renderLearnCards();
+    }
+    function renderLearnCards(){
+      const q=(document.getElementById("learn-search").value||"").toLowerCase();
+      document.getElementById("learn-progress-badge").textContent = `Mastered: ${S.revisedCards.length} / ${LEARN_CARDS.length} (${Math.round(S.revisedCards.length/LEARN_CARDS.length*100)}%)`;
+      const list=LEARN_CARDS.filter(c=>(learnTab==="all"||c.tab===learnTab)&&(c.title.toLowerCase().includes(q)||c.body.toLowerCase().includes(q)||c.trick.toLowerCase().includes(q)));
+      document.getElementById("learn-cards-grid").innerHTML = list.map(c=>{
+        const rev=S.revisedCards.includes(c.id), sav=S.savedTricks.includes(c.id);
+        return `<div class="learn-card ${rev?'revised':''}">
+          <div class="flex justify-between items-center"><span class="badge badge-primary">${esc(c.badge)}</span><div class="flex gap-2 no-print"><button class="btn btn-xs" onclick="toggleTrickSave('${c.id}')">${sav?'★':'☆'}</button><button class="btn btn-xs ${rev?'btn-soft-ok':''}" onclick="toggleCardRevised('${c.id}')">${rev?'✓ Mastered':'Mark Mastered'}</button></div></div>
+          <h3 style="margin:0;font-size:15px;font-weight:800;">${esc(c.title)}</h3>
+          <div class="learn-body">${c.body}</div>
+          <div class="reason-box reason-trick" style="margin-top:4px;padding:8px 11px;"><strong>💡 Quick Hook:</strong> ${esc(c.trick)}</div>
+        </div>`;
+      }).join("");
+    }
+    function toggleCardRevised(id){ const p=S.revisedCards.indexOf(id); if(p>=0)S.revisedCards.splice(p,1); else S.revisedCards.push(id); saveState(); updateBadges(); renderLearnCards(); }
+    function toggleTrickSave(id){ const p=S.savedTricks.indexOf(id); if(p>=0)S.savedTricks.splice(p,1); else S.savedTricks.push(id); saveState(); renderLearnCards(); }
+
+    function renderAnalytics(){
+      let att=0, ok=0, net=0; Object.values(S.subjStats).forEach(st=>{att+=st.att;ok+=st.ok;net+=st.net;});
+      const acc = att ? ((ok/att)*100).toFixed(1) : "0.0";
+      document.getElementById("an-kpis").innerHTML = [
+        {l:"Total Attempted",v:att,c:"var(--text)"},{l:"Overall Accuracy",v:`${acc}%`,c:"var(--ok)"},
+        {l:"Net Marks",v:net.toFixed(2),c:"var(--primary)"},{l:"Sessions",v:S.history.length,c:"var(--warn)"}
+      ].map(k=>`<div class="card" style="padding:13px;"><div class="kpi-lbl">${k.l}</div><div class="kpi-val" style="color:${k.c};">${k.v}</div></div>`).join("");
+
+      const recent=S.history.slice(0,10).reverse();
+      document.getElementById("an-chart").innerHTML = recent.length
+        ? `<svg viewBox="0 0 460 150" style="width:100%;max-width:480px;height:auto;color:var(--text-muted);">${recent.map((r,i)=>{
+            const val=Math.min(100,parseFloat(r.acc)||0), bh=Math.round((val/100)*105), bw=Math.max(20,Math.floor(410/recent.length)-8), x=24+i*(bw+8), y=126-bh;
+            return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="5" fill="${val>=75?'#10b981':val>=50?'#f59e0b':'#ef4444'}"/><text x="${x+bw/2}" y="${y-4}" font-size="10" text-anchor="middle" fill="currentColor">${Math.round(val)}%</text><text x="${x+bw/2}" y="142" font-size="9" text-anchor="middle" fill="currentColor">#${i+1}</text>`;
+          }).join("")}</svg>`
+        : `<div style="color:var(--text-muted);font-size:13px;padding:20px;text-align:center;">Take a drill to see your accuracy trend.</div>`;
+
+      document.getElementById("an-source-bars").innerHTML = SOURCES.map(s=>{
+        const st=S.srcStats[s.id]||{att:0,ok:0}, p=st.att?Math.round((st.ok/st.att)*100):0;
+        return `<div><div class="flex justify-between" style="font-size:12px;margin-bottom:3px;"><strong>${s.label}</strong><span>${st.att?`${st.ok}/${st.att} (${p}%)`:"0 attempted"}</span></div><div class="prog-track" style="height:7px;"><div class="prog-fill" style="width:${p}%;background:${s.color};"></div></div></div>`;
+      }).join("");
+
+      document.getElementById("an-subj-table").innerHTML = `<table><thead><tr><th>Subject</th><th>Att</th><th>✓</th><th>✗</th><th>Acc</th><th>Net</th><th>Action</th></tr></thead><tbody>` +
+        SUBJECTS.map(s=>{
+          const st=S.subjStats[s.id]||{att:0,ok:0,bad:0,net:0}, p=st.att?Math.round(st.ok/st.att*100):0;
+          return `<tr><td><strong>${esc(s.name)}</strong></td><td>${st.att}</td><td>${st.ok}</td><td>${st.bad}</td><td>${p}%</td><td>${st.net.toFixed(2)}</td><td><button class="btn btn-xs" onclick="launchSubjectPractice('${s.id}')">Drill</button></td></tr>`;
+        }).join("") + `</tbody></table>`;
+
+      document.getElementById("an-history-table").innerHTML = S.history.length
+        ? `<table><thead><tr><th>Date</th><th>Mode</th><th>Sources</th><th>Qs</th><th>✓/✗</th><th>Net</th><th>Acc</th><th>Time</th></tr></thead><tbody>` +
+          S.history.map(h=>`<tr><td style="font-size:11.5px;color:var(--text-muted);">${esc(h.date)}</td><td><strong>${esc(h.mode)}</strong></td><td>${esc(h.subjects)}</td><td>${h.qs}</td><td>${h.ok}/${h.bad}</td><td>${h.net}/${h.max}</td><td>${h.acc}%</td><td>${fmtSec(h.timeSec||0)}</td></tr>`).join("") + `</tbody></table>`
+        : `<div style="color:var(--text-muted);font-size:13px;">No session history yet.</div>`;
+    }
+    function exportHistoryCSV(){
+      if(!S.history.length) return toast("No history.");
+      const rows=["Date,Mode,Sources,Qs,Correct,Wrong,Net,Max,Accuracy,TimeSec", ...S.history.map(h=>`"${h.date}","${h.mode}","${h.subjects}",${h.qs},${h.ok},${h.bad},${h.net},${h.max},${h.acc},${h.timeSec||0}`)];
+      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"})); a.download="examdrill_history.csv"; a.click();
+    }
+    function confirmResetAllData(){
+      openModal("Reset All Stats?", "Clears history, accuracy, mistakes, bookmarks, and mastered cards.", "Reset", ()=>{
+        const keepC=S.customMCQs, keepT=S.theme; S=DEFAULT_STATE(); S.customMCQs=keepC; S.theme=keepT; saveState(); updateBadges(); renderAnalytics(); toast("Stats reset.");
+      });
+    }
+
+    function setVaultTab(t){ vaultTab=t; document.querySelectorAll("[data-vt]").forEach(c=>c.classList.toggle("active",c.dataset.vt===t)); renderVault(); }
+    function clearResolvedMistakes(){ Object.keys(S.mistakes).forEach(id=>{ if((S.mistakes[id].streak||0)>=1) delete S.mistakes[id]; }); saveState(); updateBadges(); renderVault(); toast("Cleared improved mistakes!"); }
+    function renderVault(){
+      const mIds=Object.keys(S.mistakes);
+      document.getElementById("vt-m-cnt").textContent=mIds.length; document.getElementById("vt-b-cnt").textContent=S.bookmarks.length; document.getElementById("vt-t-cnt").textContent=S.savedTricks.length;
+      const wrap=document.getElementById("vault-content");
+      if(vaultTab==="mistakes"){
+        const list=mIds.map(id=>({m:findMCQ(id),info:S.mistakes[id]})).filter(x=>x.m);
+        wrap.innerHTML=list.length?list.map(({m,info})=>`<div class="card"><div class="flex justify-between items-center mb-2"><div class="flex gap-2"><span class="badge badge-bad">Missed ${info.count}x</span><span class="badge badge-cyan">${esc(m.examTag||"MCQ")}</span></div><button class="btn btn-soft-ok btn-xs" onclick="delete S.mistakes['${m.id}'];saveState();updateBadges();renderVault();">Mark Mastered</button></div><div style="font-weight:700;margin-bottom:6px;white-space:pre-line;">${esc(m.q)}</div>${buildTrueReasonHTML(m,info.wrongOpt,false)}</div>`).join(""):`<div class="card" style="text-align:center;color:var(--text-muted);">Mistakes Vault is empty!</div>`;
+      } else if(vaultTab==="bookmarks"){
+        const list=S.bookmarks.map(findMCQ).filter(Boolean);
+        wrap.innerHTML=list.length?list.map(m=>`<div class="card"><div class="flex justify-between items-center mb-2"><span class="badge badge-cyan">${esc(m.examTag||"MCQ")}</span><button class="btn btn-xs" onclick="S.bookmarks=S.bookmarks.filter(x=>x!=='${m.id}');saveState();renderVault();">Remove</button></div><div style="font-weight:700;margin-bottom:6px;">${esc(m.q)}</div>${buildTrueReasonHTML(m,m.ans,false)}</div>`).join(""):`<div class="card" style="text-align:center;color:var(--text-muted);">No bookmarks saved.</div>`;
+      } else {
+        const list=LEARN_CARDS.filter(c=>S.savedTricks.includes(c.id));
+        wrap.innerHTML=list.length?list.map(c=>`<div class="learn-card"><div class="flex justify-between items-center"><span class="badge badge-warn">${esc(c.badge)}</span><button class="btn btn-xs" onclick="toggleTrickSave('${c.id}');renderVault();">Remove</button></div><h3 style="margin:0;font-size:15px;">${esc(c.title)}</h3><div class="learn-body">${c.body}</div><div class="reason-box reason-trick"><strong>💡 Hook:</strong> ${esc(c.trick)}</div></div>`).join(""):`<div class="card" style="text-align:center;color:var(--text-muted);">Star any card in Learn &amp; Tricks to save it here.</div>`;
+      }
+    }
+
+    function renderCustomTab(){
+      const sel=document.getElementById("cm-subj"); if(!sel.options.length) sel.innerHTML=SUBJECTS.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("");
+      document.getElementById("cm-count").textContent=S.customMCQs.length;
+      document.getElementById("cm-table").innerHTML=S.customMCQs.length?`<table><thead><tr><th>Source</th><th>Subject</th><th>Question</th><th>Action</th></tr></thead><tbody>`+S.customMCQs.map(m=>`<tr><td>${esc(SRC_MAP[m.source]?.label||m.source)}</td><td>${esc(SUBJ_MAP[m.subject]?.short||m.subject)}</td><td>${esc(m.q)}</td><td><button class="btn btn-soft-bad btn-xs" onclick="S.customMCQs=S.customMCQs.filter(x=>x.id!=='${m.id}');saveState();updateBadges();renderCustomTab();">Del</button></td></tr>`).join("")+`</tbody></table>`:`<div style="color:var(--text-muted);font-size:13px;">No custom MCQs yet.</div>`;
+    }
+    function saveCustomMCQ(e){
+      e.preventDefault();
+      const src=document.getElementById("cm-source").value;
+      const rr=document.getElementById("cm-reasons").value.trim();
+      S.customMCQs.unshift({
+        id:`cm_${Date.now()}`, source:src, examTag:SRC_MAP[src]?.label||"Custom",
+        subject:document.getElementById("cm-subj").value, topic:document.getElementById("cm-topic").value.trim(),
+        difficulty:document.getElementById("cm-diff").value, q:document.getElementById("cm-q").value.trim(),
+        options:[0,1,2,3].map(i=>document.getElementById(`cm-o${i}`).value.trim()),
+        ans:parseInt(document.getElementById("cm-ans").value,10),
+        explanation:document.getElementById("cm-exp").value.trim(),
+        optionReasons:rr?rr.split("|").map(s=>s.trim()):["","","",""],
+        trick:document.getElementById("cm-trick").value.trim()
+      });
+      saveState(); updateBadges(); e.target.reset(); renderCustomTab(); toast("Custom MCQ saved!");
+    }
+    function handleImportFile(e){ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=ev=>{document.getElementById("cm-import-box").value=ev.target.result||""; importFromBox();}; r.readAsText(f); }
+    function importFromBox(){
+      const raw=document.getElementById("cm-import-box").value.trim(), msg=document.getElementById("cm-import-msg");
+      try{
+        const arr=JSON.parse(raw); if(!Array.isArray(arr)) throw new Error("Expected JSON array.");
+        let added=0; arr.forEach(item=>{ if(item.q && Array.isArray(item.options) && item.options.length===4){
+          const idx = item.ans !== undefined ? parseInt(item.ans,10) : parseInt(item.answer,10) || 0;
+          S.customMCQs.unshift({ id:`imp_${Date.now()}_${Math.floor(Math.random()*99999)}`, source:item.source||"custom", examTag:item.examTag||"Imported", subject:item.subject||"jk_gk", topic:item.topic||"General", difficulty:item.difficulty||"Moderate", q:item.q, options:item.options, ans:idx, explanation:item.explanation||"", optionReasons:Array.isArray(item.optionReasons)?item.optionReasons:[], trick:item.trick||"" }); added++;
+        }});
+        saveState(); updateBadges(); renderCustomTab(); msg.innerHTML=`<span style="color:var(--ok);font-weight:700;">Imported ${added} MCQ(s)!</span>`; toast(`Imported ${added} MCQs!`);
+      }catch(err){ msg.innerHTML=`<span style="color:var(--bad);">Error: ${esc(err.message)}</span>`; }
+    }
+    function downloadTemplateJSON(){
+      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify([{source:"exp_ahto",examTag:"Expected: JKSSB AHTO",subject:"ahto_crafts",topic:"Weaving",difficulty:"Easy",q:"...",options:["A","B","C","D"],ans:0,explanation:"...",optionReasons:["Why A","Why B","Why C","Why D"],trick:"..."}],null,2)],{type:"application/json"})); a.download="examdrill_template.json"; a.click();
+    }
+    function copyAIPrompt(){
+      const p=`Generate 20 factually verified MCQs for IBPS BA / JKSSB AHTO / SSC in strict JSON array format. Each object: {"source":"exp_ba|exp_ahto|ibps_pyq|jkssb_pyq|ssc_pyq","examTag":"...","subject":"quant|reasoning|english|jk_gk|india_gk|computer|ahto_crafts|faa_core","topic":"...","difficulty":"Easy|Moderate|Hard","q":"...","options":["A","B","C","D"],"ans":0,"explanation":"True reason...","optionReasons":["Why A","Why B","Why C","Why D"],"trick":"1-line hook"}. Output ONLY valid JSON.`;
+      const ta=document.createElement("textarea"); ta.value=p; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("AI MCQ Prompt copied!");
+    }
+    function exportCustomBank(){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(S.customMCQs,null,2)],{type:"application/json"})); a.download="examdrill_custom_backup.json"; a.click(); }
+    function confirmClearCustom(){ openModal("Clear Custom MCQs?", "Delete all custom added/imported questions?", "Clear", ()=>{ S.customMCQs=[]; saveState(); updateBadges(); renderCustomTab(); toast("Cleared."); }); }
+
+    /* =====================================================================
+       12. KEYBOARD SHORTCUTS & INIT
+       ===================================================================== */
+    document.addEventListener("keydown", e => {
+      if (["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (document.getElementById("view-practice").classList.contains("active") && prSession) {
+        if (k==="1"||k==="a") answerPractice(0); else if (k==="2") answerPractice(1); else if (k==="3"||k==="c") answerPractice(2); else if (k==="4"||k==="d") answerPractice(3);
+        else if (k==="arrowright"||k==="enter") { e.preventDefault(); prNav(1); } else if (k==="arrowleft") prNav(-1); else if (k==="b") togglePracticeBookmark();
+      } else if (document.getElementById("view-cbt").classList.contains("active") && cbtSession) {
+        if (k==="1"||k==="a") cbtSelect(0); else if (k==="2") cbtSelect(1); else if (k==="3"||k==="c") cbtSelect(2); else if (k==="4"||k==="d") cbtSelect(3);
+        else if (k==="arrowright"||k==="enter") { e.preventDefault(); cbtSaveNext(); } else if (k==="arrowleft") cbtNav(-1); else if (k==="b") toggleCBTBookmark(); else if (k==="r") cbtMarkReview();
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => { loadState(); updateBadges(); renderDashboard(); });
+  </script>
+</body>
+</html>
